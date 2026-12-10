@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pymolish-studio</title>
-<meta name="description" content="A faster, modern fork of Open-Source PyMOL: ligands in 2D, sequence alignment, new looks, color palettes, a property table and an AI chat.">
-<meta property="og:title" content="pymolish-studio">
-<meta property="og:description" content="Molecular graphics, refreshed. Free for Linux, Windows and macOS.">
+<title>PyMOLish Studio — Explore molecules. Prepare structures. Create figures.</title>
+<meta name="description" content="Explore molecules in a modern, scalable workspace. An independent Open-Source PyMOL fork with interactive ligand views, AI chat, structure preparation and new visual styles. Try the browser demo or download for desktop.">
+<meta property="og:title" content="PyMOLish Studio — Molecular graphics, refreshed">
+<meta property="og:description" content="A free, independent Open-Source PyMOL fork. Explore the interface, chat with your session, prepare structures and create figures. Try a selection of features in your browser.">
 <meta property="og:image" content="https://adrian-jasinski.github.io/pymolish-studio/img/gallery/nucleosome-neon-glow.webp">
 <link rel="icon" href="img/logo-mark.png">
 <style>
@@ -28,6 +28,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 section { padding: 72px 0; }
+[id] { scroll-margin-top: 84px; }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
 h2 { font-size: clamp(28px, 4vw, 40px); }
 h3 { font-size: 26px; }
@@ -45,10 +46,16 @@ nav {
 nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
 nav .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 650; white-space: nowrap; }
 nav .brand img { width: 28px; height: 28px; }
-nav .links { display: flex; gap: 22px; margin-left: auto; font-size: 15px; }
+nav .links { display: flex; gap: 18px; margin-left: auto; font-size: 15px; }
 nav .links a { color: var(--muted); }
 nav .links a:hover { color: var(--text); text-decoration: none; }
-@media (max-width: 640px) { nav .links a.opt { display: none; } }
+nav .links .support-link { color: #d7bcff; }
+@media (max-width: 960px) { nav .links a.opt { display: none; } }
+@media (max-width: 400px) {
+  nav .wrap { gap: 12px; padding: 0 12px; }
+  nav .brand { gap: 6px; font-size: 15px; }
+  nav .links { gap: 12px; font-size: 14px; }
+}
 
 /* hero */
 .hero { padding: 64px 0 24px; }
@@ -56,6 +63,7 @@ nav .links a:hover { color: var(--text); text-decoration: none; }
 .hero .logo { width: min(420px, 100%); margin: 0 0 28px -8px; }
 .hero h1 { font-size: clamp(38px, 6vw, 64px); }
 .hero p { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 32em; }
+.hero .demo-note { font-size: 14px; margin: 16px 0 0; }
 .hero .art { border-radius: 50%; overflow: hidden; aspect-ratio: 1; }
 .hero .art img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.32); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -65,31 +73,45 @@ nav .links a:hover { color: var(--text); text-decoration: none; }
 }
 .btn:hover { text-decoration: none; border-color: var(--blue); }
 .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.sponsor { background: #d7bcff; border-color: #d7bcff; color: #211332; }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero .art { max-width: 360px; margin: 0 auto; }
 }
 
 /* app window */
+.section-intro { max-width: 48em; color: var(--muted); margin-bottom: 28px; }
 .window {
   border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.03);
 }
+.workspace-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
+.workspace-points h3 { font-size: 20px; }
+.workspace-points p { color: var(--muted); margin: 0; }
+.feature-links { display: flex; flex-wrap: wrap; gap: 10px 24px; padding: 0; margin: 24px 0; list-style: none; }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
 .stats div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
 .stats b { display: block; font-size: 34px; letter-spacing: -0.03em; }
 .stats span { color: var(--muted); font-size: 14px; }
-@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .workspace-points { grid-template-columns: 1fr; gap: 20px; }
+}
 
 /* features */
 .feature {
-  display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: center;
   padding: 36px 0; border-top: 1px solid var(--line);
 }
 .feature p { color: var(--muted); margin: 0 0 14px; }
-.kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+.kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 16px; list-style: none; }
-.pills li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #1a2130; color: #c5cddc; }
+.pills li { font-size: 14px; padding: 3px 10px; border-radius: 999px; background: #1a2130; color: #c5cddc; }
+.feature-shot { width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.feature-shot img { width: 100%; }
+.prompt { margin: 24px 0 0; padding: 18px 22px; border-left: 3px solid var(--purple); background: var(--panel); border-radius: 0 10px 10px 0; }
+.prompt small { display: block; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+.feature .setup-note { font-size: 14px; }
 .strip {
   display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
   padding-bottom: 10px; scrollbar-color: #2a3346 transparent;
@@ -99,8 +121,6 @@ nav .links a:hover { color: var(--text); text-decoration: none; }
   border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #05070a;
 }
 .strip img { height: 100%; width: auto; max-width: 600px; object-fit: contain; }
-.strip > button.wide { height: auto; align-self: center; }
-.strip > .wide img { height: auto; width: 720px; max-width: 100%; }
 .swatches { display: grid; gap: 8px; padding: 18px; background: #05070a; border-radius: 10px; border: 1px solid var(--line); }
 .pal { display: grid; grid-template-columns: 92px repeat(10, 1fr); gap: 4px; align-items: center; font-size: 13px; color: var(--muted); }
 .pal b { font-weight: 500; }
@@ -138,6 +158,16 @@ nav .links a:hover { color: var(--text); text-decoration: none; }
 pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; overflow-x: auto; font-size: 15px; }
 @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
 
+.support-panel {
+  padding: clamp(24px, 5vw, 56px); border: 1px solid #66518a; border-radius: var(--radius);
+  background: linear-gradient(120deg, #20182e, var(--panel) 70%);
+}
+.support-panel p { max-width: 44em; color: #bdc5d5; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .grid img { transition: none; }
+}
+
 footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
 footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; }
 
@@ -152,40 +182,48 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main navigation">
   <div class="wrap">
     <a class="brand" href="#top"><img src="img/logo-mark.png" alt="">pymolish-studio</a>
     <div class="links">
       <a class="opt" href="#features">Features</a>
-      <a class="opt" href="#presets">Presets</a>
-      <a href="#gallery">Gallery</a>
-      <a class="opt" href="#download">Download</a>
-      <a class="opt" href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/README.md">Docs</a>
-      <a href="https://github.com/adrian-jasinski/pymolish-studio">GitHub</a>
+      <a class="opt" href="#gallery">Gallery</a>
+      <a class="opt" href="#help">Help</a>
+      <a href="#download">Download</a>
+      <a class="support-link" href="#support">Support</a>
     </div>
   </div>
 </nav>
 
+<main>
 <header class="hero" id="top">
   <div class="wrap">
     <div>
       <img class="logo" src="img/logo-dark.png" width="2172" height="724" alt="PyMOLish Studio">
       <h1>Molecular graphics, <span class="grad">refreshed.</span></h1>
-      <p>A faster, modern fork of Open-Source PyMOL™. New window, new looks, same scripts. Free for Linux, Windows and macOS.</p>
+      <p>Explore molecules, prepare structures and create figures in one workspace. A free, independent fork of Open-Source PyMOL™ 3.1.0, with a modern interface and new ways to work.</p>
       <div class="cta">
-        <a class="btn primary" href="https://adrian-jasinski.github.io/pymolish-wasm/">Try it in the browser</a>
-        <a class="btn primary" href="https://github.com/adrian-jasinski/pymolish-studio/releases/latest">Download</a>
-        <a class="btn" href="https://github.com/adrian-jasinski/pymolish-studio">GitHub</a>
-        <a class="btn" href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/getting-started.md">Get started</a>
+        <a class="btn primary" href="https://github.com/adrian-jasinski/pymolish-studio/releases/latest">Download for desktop</a>
+        <a class="btn" href="https://adrian-jasinski.github.io/pymolish-wasm/">Try in your browser</a>
+        <a class="btn" href="#features">Explore the features</a>
       </div>
+      <p class="demo-note">No installation needed for the browser demo. It offers a selection of visualization features; the desktop app has the full workspace.</p>
     </div>
     <div class="art"><img src="img/gallery/nucleosome-neon-glow.webp" width="1200" height="900" alt="A nucleosome as a cartoon in neon colors with glow, on black"></div>
   </div>
 </header>
 
-<section style="padding-top: 24px">
+<section id="workspace">
   <div class="wrap">
-    <img class="window" src="img/ligand-2d-pocket.png" width="1920" height="1200" alt="The pymolish-studio window: a ligand drawn in 2D beside its pocket in 3D, the Objects panel on the right">
+    <div class="kicker">A workspace that fits you</div>
+    <h2>More room for your molecule.<br>More tools within reach.</h2>
+    <p class="section-intro">Resize the interface, arrange your panels and reach everyday actions from the toolbar. Work visually with menus and selections, with the familiar PyMOL command line always available.</p>
+    <button class="feature-shot window" data-full="img/window-look.png"><img src="img/window-look.png" width="1920" height="1200" alt="PyMOLish Studio showing hemoglobin, with selection and appearance tools in the toolbar, the Objects panel and the command area"></button>
+    <div class="workspace-points">
+      <div><h3>Comfortable at your scale</h3><p>Adjust text and controls from 50% to 300%. Set the text size in Command, Sequence and Chat independently.</p></div>
+      <div><h3>Select what matters</h3><p>Choose atoms, residues or chains with the selection menu. Pick proteins, ligands or water directly from the toolbar.</p></div>
+      <div><h3>Make the layout yours</h3><p>Move, float or hide panels. Keep the tools you use beside the molecule; your layout is remembered.</p></div>
+    </div>
     <div class="stats">
       <div><b>2.6×</b><span>faster surfaces (ribosome 4v6x)</span></div>
       <div><b>7×</b><span>faster session loading</span></div>
@@ -198,14 +236,54 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
 
 <section id="features">
   <div class="wrap">
-    <h2>What's new</h2>
-    <p class="muted">Click any picture to enlarge it.</p>
+    <h2>From the first structure to the next insight</h2>
+    <p class="section-intro">Bring in a protein or ligand, explore it from linked views, and prepare your next experiment or figure. Click any screenshot to take a closer look.</p>
+    <ul class="feature-links" aria-label="Explore features">
+      <li><a href="#workspace">Scalable interface</a></li>
+      <li><a href="#chat">AI chat</a></li>
+      <li><a href="#structures">Load &amp; predict</a></li>
+      <li><a href="#ligands">Ligand 2D</a></li>
+      <li><a href="#sequences">Sequence alignment</a></li>
+      <li><a href="#preparation">Structure preparation</a></li>
+      <li><a href="#presets">Visual presets</a></li>
+    </ul>
 
-    <article class="feature">
+    <article class="feature" id="chat">
+      <div>
+        <div class="kicker">Your assistant, in the app</div>
+        <h3>Chat with your session</h3>
+        <p>Describe a selection, ask for a measurement, or change the view in plain language. Connect Claude, OpenAI models through an API key or ChatGPT sign-in, or another supported provider.</p>
+        <p>You control approvals. Review the commands and undo changes to the session.</p>
+        <ul class="pills"><li>Anthropic</li><li>OpenAI</li><li>OpenRouter</li><li>Claude Code</li><li>Agent connector</li></ul>
+        <p class="setup-note">Requires your own provider account and connection. Some providers need optional packages.</p>
+        <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/assistant.md">Connect your assistant</a>
+      </div>
+      <div>
+        <button class="feature-shot" data-full="img/chat-setup.png"><img loading="lazy" src="img/chat-setup.png" width="1920" height="282" alt="The Chat tab before sign-in: provider and model controls, a message field, Send, Stop and Undo"></button>
+        <blockquote class="prompt"><small>Try asking</small>“Show the ligand as sticks and the protein as a cartoon.”</blockquote>
+      </div>
+    </article>
+
+    <article class="feature" id="structures">
+      <div>
+        <div class="kicker">Start with what you have</div>
+        <h3>A file, a sequence or a line of SMILES</h3>
+        <p>Open local structures, find PDB entries by UniProt accession, or fetch AlphaFold models. Paste SMILES to build a ligand in 3D, or prepare a whole list at once.</p>
+        <p>Need a predicted structure? Launch Boltz-2, ESMFold or OpenFold3 from the Tasks window and load the results with confidence scores.</p>
+        <p class="setup-note">Local prediction needs a separately installed engine, model downloads and a suitable NVIDIA GPU. Downloads need internet access.</p>
+        <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/structures.md">Load and predict structures</a>
+      </div>
+      <div>
+        <button class="feature-shot" data-full="img/tasks-ligands-result.png"><img loading="lazy" src="img/tasks-ligands-result.png" width="1920" height="1200" alt="Aspirin in 3D, grouped with ibuprofen and caffeine after preparing three SMILES entries"></button>
+        <p class="setup-note">From text to molecules: aspirin, ibuprofen and caffeine prepared from SMILES.</p>
+      </div>
+    </article>
+
+    <article class="feature" id="ligands">
       <div>
         <div class="kicker">Ligands</div>
         <h3>Ligand 2D viewer</h3>
-        <p>Jump from ligand to ligand. See the pocket and every contact, drawn flat and in 3D.</p>
+        <p>Jump from ligand to ligand. Explore the pocket and detected contacts in an interactive 2D diagram linked to the 3D view.</p>
         <ul class="pills"><li>Next ligand</li><li>H-bonds</li><li>Salt bridges</li><li>π-stacking</li><li>Click 2D → find in 3D</li></ul>
         <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/ligands.md">Guide →</a>
       </div>
@@ -216,7 +294,7 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
       </div>
     </article>
 
-    <article class="feature">
+    <article class="feature" id="sequences">
       <div>
         <div class="kicker">Sequences</div>
         <h3>Multiple sequence alignment</h3>
@@ -231,11 +309,27 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
       </div>
     </article>
 
+    <article class="feature" id="preparation">
+      <div>
+        <div class="kicker">Prepare for molecular modeling</div>
+        <h3>Inspect. Clean. Repair.</h3>
+        <p>See what a structure contains and which atoms are missing. Choose what to keep, repair missing heavy atoms, add hydrogens, and optionally relax the structure in a new copy.</p>
+        <p>Prepare ligands from SMILES or SDF with 3D coordinates, hydrogens, charge states and tautomers. Keep the results and reports together in the Tasks window.</p>
+        <p class="setup-note">Preparation packages are included in desktop downloads; source installs use the optional chemistry and repair packages.</p>
+        <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/editing-analysis.md#prepare-a-structure">Prepare a protein</a> ·
+        <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/editing-analysis.md#prepare-ligands">Prepare ligands</a>
+      </div>
+      <div class="strip">
+        <button data-full="img/tasks-prepare-structure.png"><img loading="lazy" src="img/tasks-prepare-structure.png" width="1056" height="1020" alt="Prepare Structure: choose components to keep, review findings, add atoms and hydrogens, and repair a copy"></button>
+        <button data-full="img/tasks-prepare-ligands.png"><img loading="lazy" src="img/tasks-prepare-ligands.png" width="1056" height="1020" alt="Prepare Ligands: enter names and SMILES and choose how to generate 3D molecules"></button>
+      </div>
+    </article>
+
     <article class="feature">
       <div>
         <div class="kicker">Presets</div>
-        <h3>New looks in one click</h3>
-        <p>Cartoons, balls and sticks, glossy, glass, frosted and clay surfaces. Lights with outlines, glow, floors and mirrors.</p>
+        <h3>Your figure, in a few clicks</h3>
+        <p>Choose a preset, a palette and a background. Explore new cartoons, balls and sticks, glossy, glass, frosted and clay surfaces, with outlines, glow, floors and mirrors.</p>
         <ul class="pills"><li>Surface materials</li><li>Comic · sketch · studio</li><li>Glow</li><li>Floor &amp; mirror</li><li>Undo</li></ul>
         <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/appearance.md">Guide →</a>
       </div>
@@ -270,19 +364,6 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
         <div class="pal"><b>chimerax</b><i style="--c:#d2b48c"></i><i style="--c:#87ceeb"></i><i style="--c:#dda0dd"></i><i style="--c:#90ee90"></i><i style="--c:#fa8072"></i><i style="--c:#d3d3d3"></i><i style="--c:#ff1493"></i><i style="--c:#ffd700"></i><i style="--c:#1e90ff"></i><i style="--c:#800080"></i></div>
         <div class="pal"><b>halo</b><i style="--c:#00f4d6"></i><i style="--c:#016afa"></i><i style="--c:#ff3d9a"></i><i style="--c:#00caff"></i><i style="--c:#ffd900"></i><i style="--c:#4300ff"></i><i style="--c:#9be800"></i><i style="--c:#ff4d4d"></i><i style="--c:#471396"></i><i style="--c:#1fd655"></i></div>
         <div class="pal"><b>neon</b><i style="--c:#39ff14"></i><i style="--c:#ff10f0"></i><i style="--c:#00ffff"></i><i style="--c:#ffff33"></i><i style="--c:#ff5f1f"></i><i style="--c:#bc13fe"></i><i style="--c:#1f51ff"></i><i style="--c:#ff073a"></i><i style="--c:#ccff00"></i><i style="--c:#ff69b4"></i></div>
-      </div>
-    </article>
-
-    <article class="feature">
-      <div>
-        <div class="kicker">AI</div>
-        <h3>Chat with your session</h3>
-        <p>Ask in plain words. The model runs reviewed commands in your session, and every turn can be undone.</p>
-        <ul class="pills"><li>Anthropic</li><li>OpenAI</li><li>OpenRouter</li><li>Claude Code</li><li>Agent connector</li></ul>
-        <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/assistant.md">Guide →</a>
-      </div>
-      <div class="strip">
-        <button class="wide" data-full="img/chat-setup.png"><img loading="lazy" src="img/chat-setup.png" width="1920" height="282" alt="The Chat tab: provider, model, prompt"></button>
       </div>
     </article>
 
@@ -431,8 +512,8 @@ dialog .close { position: fixed; top: 14px; right: 20px; font-size: 32px; line-h
 
 <section id="download">
   <div class="wrap">
-    <h2>Download</h2>
-    <p class="muted">Ready to run. No Python needed.</p>
+    <h2>Make room for your next discovery</h2>
+    <p class="muted">Download a ready-to-run build for Windows or Linux; no Python setup needed. On macOS, build from source.</p>
     <div class="cards">
       <a href="https://github.com/adrian-jasinski/pymolish-studio/releases/latest"><b>Windows</b><span>Installer or portable ZIP, x64</span></a>
       <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/install.md#macos"><b>macOS</b><span>Apple silicon: build from source, one command</span></a>
@@ -444,8 +525,39 @@ cd pymolish-studio
 ./install
 pixi run -e py313 pymolish</pre>
     <p class="muted" style="font-size: 14px">Preview builds, not signed yet: Windows warns on first start. Click <b>More info</b>, then <b>Run anyway</b>. <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/install.md">Step by step for each system</a>.</p>
+    <p>Want a quick look first? <a href="https://adrian-jasinski.github.io/pymolish-wasm/">Try a selection of visualization features in your browser</a>.</p>
   </div>
 </section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>A little guidance goes a long way</h2>
+    <p class="section-intro">Start with your first structure, look up a command, or find help when something does not work.</p>
+    <div class="cards">
+      <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/getting-started.md"><b>Get started</b><span>Open a structure, find your way around and save your work.</span></a>
+      <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/README.md"><b>Explore the guides</b><span>Tools, commands and workflows, with screenshots and examples.</span></a>
+      <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/docs/troubleshooting.md"><b>Solve a problem</b><span>Help with installation, graphics, missing packages and more.</span></a>
+    </div>
+    <p class="muted">Found a bug or have an idea? <a href="https://github.com/adrian-jasinski/pymolish-studio/issues">Open an issue</a>. For a bug, include your version, operating system and steps to reproduce it.</p>
+    <p><a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/CONTRIBUTING.md">Contribute</a> · <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/PLAN.md">Roadmap</a> · <a href="https://github.com/adrian-jasinski/pymolish-studio/blob/master/ChangeLog">What's changed</a></p>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <div class="support-panel">
+      <div class="kicker">Independent. Open source. Supported by you.</div>
+      <h2>Help PyMOLish Studio grow</h2>
+      <p>I build PyMOLish Studio in my spare time. If it helps your research, teaching or figures, sponsorship helps me spend more time on new tools, fixes and documentation.</p>
+      <div class="cta">
+        <a class="btn sponsor" href="https://github.com/sponsors/adrian-jasinski">♥ Sponsor on GitHub</a>
+        <a class="btn" href="https://github.com/adrian-jasinski/pymolish-studio">Star the project</a>
+      </div>
+      <p>You can also help by sharing it with your lab, reporting a bug or improving a guide. Help keep molecular visualization free and open.</p>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
   <div class="wrap">
