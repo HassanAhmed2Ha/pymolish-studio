@@ -5,22 +5,36 @@
   </picture>
 </p>
 
-<h2 align="center">Explore molecules. Create figures.</h2>
+<h1 align="center">PyMOLish Studio</h1>
+
+<p align="center"><b>Explore molecules. Prepare structures. Create figures.</b></p>
+
+**PyMOLish Studio is a free, independent fork of
+[Open-Source PyMOL(TM)](https://github.com/schrodinger/pymol-open-source),
+based on version 3.1.0.** It modernizes the code and interface to make working
+with proteins, DNA, RNA and small molecules faster and more approachable:
+scalable controls, easier selections, and more tools within reach of a click.
+You can work through menus and panels, use familiar PyMOL commands, or connect
+an AI assistant and describe what you want to do.
+
+Load structures by UniProt accession, fetch AlphaFold models, or paste a SMILES
+string to build a molecule in 3D. Explore binding sites, align sequences, and
+prepare proteins and ligands for molecular modeling. New cartoons, surface
+materials, lighting and presets help you turn a structure into a polished
+figure in a few clicks.
 
 <p align="center">
-  A free desktop program for looking at proteins, DNA, RNA and small molecules,<br>
-  and for turning them into pictures and movies. Menus and buttons first; no programming needed.<br>
-  An independent fork of <a href="https://github.com/schrodinger/pymol-open-source">Open-Source PyMOL(TM)</a>
-  with a redesigned window and the familiar commands.
-</p>
-
-<p align="center">
-  <a href="https://github.com/adrian-jasinski/pymolish-studio/releases/latest"><b>Download</b></a> ·
-  <a href="docs/install.md">Install</a> ·
-  <a href="docs/getting-started.md">First steps</a> ·
+  <a href="https://github.com/adrian-jasinski/pymolish-studio/releases/latest"><b>Download for desktop</b></a> ·
+  <a href="https://adrian-jasinski.github.io/pymolish-wasm/"><b>Try in your browser</b></a> ·
+  <a href="https://adrian-jasinski.github.io/pymolish-studio/">Project website</a> ·
   <a href="docs/README.md">Guides</a> ·
-  <a href="https://adrian-jasinski.github.io/pymolish-studio/#gallery">Gallery &amp; demos</a>
+  <a href="https://github.com/sponsors/adrian-jasinski"><b>♥ Support the project</b></a>
 </p>
+
+The **[browser demo](https://adrian-jasinski.github.io/pymolish-wasm/)** lets you
+try a selection of visualization features without installing anything.
+Visit the **[project website](https://adrian-jasinski.github.io/pymolish-studio/)**
+for screenshots, the preset collection and the gallery.
 
 <p align="center">
   <a href="docs/getting-started.md"><img src="docs/img/window-look.png" width="900" alt="The pymolish-studio window with hemoglobin drawn as an outlined cartoon in pastel colors"></a>
@@ -29,7 +43,34 @@
 <p align="center"><sub>The window a few clicks after downloading a structure (hemoglobin, PDB 4hhb):<br>
 <b>Presets ▸ cartoon ▸ contour cartoon</b>, <b>Palette ▸ Pastel</b>, <b>C ▸ by chain</b>, <b>Background ▸ Night</b>.</sub></p>
 
-## A finished look in one click
+## What makes it different
+
+- **A modern, scalable workspace.** Adjust text and control sizes, arrange
+  panels, and select atoms, residues, chains or ligands from the toolbar.
+  Common commands are available through menus and buttons.
+- **More ways to bring in molecules.** Open local files, find PDB structures
+  through UniProt, fetch AlphaFold models, or build 3D ligands from SMILES.
+- **More ways to show them.** Try outlined or spring cartoons, glass and
+  frosted surfaces, new lighting, color palettes and ready-made presets.
+- **Linked views for analysis.** Explore ligand contacts in an interactive
+  2D viewer linked to 3D, or select residues in a multiple sequence alignment
+  and compare their structures.
+- **Chat with your session.** Connect Claude, OpenAI models through an API key
+  or ChatGPT sign-in, or another supported provider. Ask for selections,
+  measurements and visual changes in plain language.
+- **Tools for the next step.** Clean and repair proteins, prepare ligands,
+  or launch structure prediction with Boltz-2, ESMFold or OpenFold3 from the
+  Tasks window. Save views, make movies and sort molecules in a property table.
+
+Chat needs your own provider account and, for some providers, optional
+packages. Local prediction needs a separately installed engine and suitable
+GPU hardware. See the [chat guide](docs/assistant.md) and
+[prediction guide](docs/structures.md#predict-a-structure) for setup and limits.
+
+## A polished figure in a few clicks
+
+Choose a preset, a palette and a background. These examples show how much
+you can change directly from the toolbar.
 
 <table>
   <tr>
@@ -54,7 +95,7 @@
 <p align="center"><sub>Pictures made by pymolish-studio, all three on Background ▸ Night with the chains colored from the palette.
 There are more than 40 presets: <a href="docs/appearance.md">see them all →</a></sub></p>
 
-## What you can do with it
+## Explore the tools
 
 <table>
   <tr>
@@ -95,10 +136,14 @@ There are more than 40 presets: <a href="docs/appearance.md">see them all →</a
   </tr>
 </table>
 
-Also: [predict a structure](docs/structures.md#predict-a-structure) from its
-sequence, type [commands or Python](docs/commands.md) as in PyMOL, or let an
-[AI assistant](docs/assistant.md) work in your session. Prediction and the
-assistant need extra setup; each guide says what.
+### Work in your own words
+
+<a href="docs/assistant.md"><img src="docs/img/chat-setup.png" alt="The Chat tab with provider and model controls, a message field, Send, Stop and Undo"></a>
+
+For example, ask **“Show the ligand as sticks and the protein as a cartoon.”**
+The assistant can inspect the open session and run supported commands. You
+control approvals and can undo changes to the session.
+[Connect your assistant](docs/assistant.md).
 
 ## Install
 
@@ -121,28 +166,6 @@ Step by step for each system, updating, removing and the optional extras:
 **[Installation guide](docs/install.md)**. Developers:
 [build from source](docs/build.md).
 
-## Your first picture
-
-1. **File > Get PDB…**, type `1oky`, press **Download**. A protein with a
-   drug molecule in it appears.
-2. **Presets > cartoon > contour cartoon**: the protein becomes a drawing.
-3. **Palette** (the painter's palette in the toolbar) **> Pastel** and
-   **Background > Night**: the colors of the pictures above.
-4. **Draw** (the round shutter) **> Ray (slow) > Save Image to File**: a PNG picture.
-
-The same steps typed into the command line at the bottom of the window
-(the background stays as it is):
-
-```
-fetch 1oky
-preset.from_menu("contour_cartoon", "1oky")
-palette pastel, 1
-png picture.png, dpi=300, ray=1
-```
-
-More examples: [from the first structure to a saved figure](docs/getting-started.md)
-in about ten minutes, then [all guides](docs/README.md).
-
 <details>
 <summary><b>Coming from PyMOL?</b></summary>
 
@@ -156,14 +179,34 @@ have changed; Tk plugins and some legacy features are removed.
 
 </details>
 
-## Help & project
+## Find help and get involved
 
-[Guides](docs/README.md) · [Reference](docs/reference.md) ·
-[Troubleshooting](docs/troubleshooting.md) ·
-[Report a bug](https://github.com/adrian-jasinski/pymolish-studio/issues) ·
-[Contribute](CONTRIBUTING.md) · [Roadmap](PLAN.md) · [ChangeLog](ChangeLog)
+**New to molecular visualization?** The [getting started guide](docs/getting-started.md)
+takes you from opening a structure to saving your work. The
+[user guides](docs/README.md) explain each tool with screenshots and examples.
 
-Built in my spare time. [Support the project ☕](https://github.com/sponsors/adrian-jasinski)
+| Looking for… | Start here |
+| --- | --- |
+| Commands, mouse controls or keyboard shortcuts | [Command guide](docs/commands.md) and [reference](docs/reference.md) |
+| Help with installation or something that is not working | [Installation](docs/install.md) and [troubleshooting](docs/troubleshooting.md) |
+| A place to report a bug or suggest an improvement | [GitHub Issues](https://github.com/adrian-jasinski/pymolish-studio/issues) — include your version, operating system and steps to reproduce a bug |
+| What has changed and what is coming next | [ChangeLog](ChangeLog) and [roadmap](PLAN.md) |
+| A way to contribute code, documentation or examples | [Contributing guide](CONTRIBUTING.md) |
+
+## ♥ Help PyMOLish Studio grow
+
+PyMOLish Studio is an independent project built in my spare time. If it helps
+your research, teaching or figures, sponsorship helps me spend more time on
+new tools, fixes and documentation.
+
+<p align="center">
+  <a href="https://github.com/sponsors/adrian-jasinski"><b>♥ Sponsor PyMOLish Studio on GitHub</b></a><br>
+  <sub>Help keep molecular visualization free and open.</sub>
+</p>
+
+You can also help by starring the repository, sharing the project with your
+lab, reporting a bug, or improving a guide. Every contribution makes the
+project more useful to the next person.
 
 ## License
 
