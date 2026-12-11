@@ -78,10 +78,39 @@ def test_structure_fitting_and_undo():
     assert len(snapshots._undo) == 1
     snapshots.step(True, cmd)
     np.testing.assert_allclose(cmd.get_coords("mobile"), before, atol=1e-4)
-    with pytest.raises(CmdException, match="one chain/state"):
+    with pytest.raises(CmdException, match="two objects"):
         sequence.fit_rows([rows[0], rows[0]])
     with pytest.raises(CmdException, match="structure rows"):
         sequence.fit_rows(rows + sequence.read_fasta(">FASTA\nACD"))
+
+
+def test_fit_objects_with_several_chains():
+    cmd.fab("ACDEFGHIKL", "one", chain="A")
+    cmd.fab("MNPQRSTVWY", "other", chain="B")
+    cmd.translate([0, 12, 0], "other")
+    cmd.create("pair", "one or other")
+    cmd.delete("one or other")
+    cmd.create("twin", "pair")
+    cmd.rotate("z", 35, "twin")
+    cmd.translate([3, -2, 7], "twin")
+    rows = sequence.structure_rows("pair or twin")
+    assert len(rows) == 4
+    results = sequence.fit_rows(rows)
+    assert [r["label"] for r in results] == ["twin"]
+    assert results[0]["rmsd"] < 1e-3
+    np.testing.assert_allclose(
+        cmd.get_coords("twin"), cmd.get_coords("pair"), atol=1e-4
+    )
+    # two rows are enough: chain B of one object on chain B of the other
+    cmd.translate([3, -2, 7], "twin")
+    picked = [r for r in rows if r["source"][2] == "B"]
+    assert sequence.fit_rows(picked)[0]["atoms"] > 5
+    np.testing.assert_allclose(
+        cmd.get_coords("twin"), cmd.get_coords("pair"), atol=1e-4
+    )
+    cmd.create("pair", "pair", 1, 2)
+    with pytest.raises(CmdException, match="one state"):
+        sequence.fit_rows(rows + sequence.structure_rows("pair", 2))
 
 
 def test_real_mafft(tmp_path):

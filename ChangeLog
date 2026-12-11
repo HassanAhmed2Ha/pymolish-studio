@@ -2,6 +2,19 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-11 pymolish-studio
+
+	* 4.106.1
+
+	* Sequence alignment window: Fit structures with several chains
+	  - Fit structures refused two structures as soon as one of
+	    them had more than one chain in the table ("Choose one
+	    chain/state per object") and moved nothing. All listed or
+	    selected chains of an object are now fitted together onto
+	    the chains of the reference object; selecting one row per
+	    object still fits on those chains only. The result lines
+	    name the moved object.
+
 2026-12-09 pymolish-studio
 
 	* 4.106.0

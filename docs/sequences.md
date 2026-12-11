@@ -232,7 +232,8 @@ it; each method finds its own matching residues.
    example choose `1ake/A/A (state 1)`.
 2. Choose a method in the list beside it: `align`, `super` or `cealign`.
 3. Click **Fit structures**. The selected rows are fitted, or all rows
-   when nothing is selected.
+   when nothing is selected. When an object has several chains among
+   these rows, they are fitted together.
 
 | Method | How it matches residues | Choose it when |
 | --- | --- | --- |
@@ -266,8 +267,11 @@ What to know before you fit:
 
 - A fit changes coordinates. It moves the whole object: every chain, the
   ligands and the water, not only the chain of the row.
-- Each object can be in a fit only once. Two chains of one object give:
-  "Choose one chain/state per object; a fit moves the whole object".
+- Several chains of one object are matched together, onto all chains of
+  the reference object that are among the rows. To fit on one chain only,
+  select the row of that chain in each object, for example chain B of both.
+- Each object can be in a fit in one state only. Two states of one object
+  give: "Choose one state per object; a fit moves the whole object".
 - Rows from FASTA cannot be fitted. If the table has such rows, select
   only structure rows before you click **Fit structures**.
 - A session with more than 600,000 atoms is not fitted from this window,
@@ -395,6 +399,8 @@ argument.
   the same length. Clear the selection and click **Align sequences**.
 - **"Structure fitting needs at least two structure rows":** a FASTA row
   was among the rows to fit, or only one structure row was chosen.
+- **"Structure fitting needs rows of at least two objects":** all rows to
+  fit are chains of one object. Add or select a chain of a second object.
 - **"A structure row is no longer mapped; add its chain again":** the
   object of a row was deleted or renamed.
 - **"This fit exceeds the Undo snapshot limit":** the session has more
