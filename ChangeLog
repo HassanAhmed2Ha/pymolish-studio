@@ -2,6 +2,25 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-15 pymolish-studio
+
+	* 4.106.2
+
+	* Chat and agent connector: "look" works in the window
+	  - The viewport picture for the assistant failed with "getting
+	    png buffer failed": `cmd.png(None, width, height)` without
+	    ray returned no image in the window. It returns the PNG
+	    now.
+	  - `png` with a width or height draws what is pending first,
+	    as `draw` does: the picture was black or showed the state
+	    before the last change when the viewport had not been
+	    repainted yet.
+	  - The output of a tool call no longer repeats the log line of
+	    the call before it.
+	  - A client that stops waiting for a long call (its own
+	    timeout, or an interrupt) no longer prints a
+	    ConnectionResetError traceback; the call itself ran.
+
 2026-12-11 pymolish-studio
 
 	* 4.106.1

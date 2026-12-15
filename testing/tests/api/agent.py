@@ -139,6 +139,17 @@ def test_confirmation_and_cancel(executor):
     assert executor.call("4", "state", {})["ok"]
 
 
+def test_log_stays_out_of_output(executor, monkeypatch):
+    # in the window the log is printed into the feedback the next call reads
+    printed = []
+    monkeypatch.setattr(
+        cmd, "_get_feedback", lambda: [printed.pop(0) for _ in printed[:]]
+    )
+    executor.log = printed.append
+    executor.call("1", "state", {})
+    assert executor.call("2", "state", {})["output"] == ""
+
+
 def test_python_and_look_are_off(executor):
     assert not executor.call("1", "python", {"code": "cmd.delete('all')"})["ok"]
     assert not executor.call("2", "look", {})["ok"]

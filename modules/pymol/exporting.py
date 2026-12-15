@@ -599,6 +599,9 @@ PYMOL API
 
         def func():
             with _self.lockcm:
+                if (width or height) and not (ray or prior):
+                    # as draw: a sized image renders no pending change itself
+                    _cmd.refresh_now(_self._COb)
                 return _cmd.png(_self._COb, filename, int(width), int(height),
                                 dpi, ray, int(quiet), prior, format)
 
