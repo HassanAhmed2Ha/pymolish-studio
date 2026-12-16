@@ -4,6 +4,18 @@ CHANGE LOG
 
 2026-12-16 pymolish-studio
 
+	* 4.106.5
+
+	* Scene menu: a missing scene is one line, not a traceback
+	  - Next, Previous, Insert Before, Insert After, Update, Delete
+	    and the F1 to F12 rows of Recall, Store and Clear run as
+	    typed commands. Without a scene to act on, "Error: No
+	    scenes" appears in the output; a traceback went to the
+	    terminal before. These rows are now echoed in the output
+	    and written to the log file, as the Append rows are.
+
+2026-12-16 pymolish-studio
+
 	* 4.106.4
 
 	* Movie export: no tracebacks from the panels

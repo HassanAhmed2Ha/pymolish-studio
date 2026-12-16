@@ -592,3 +592,40 @@ def testBallAndStickMenus():
     assert cmd.count_atoms('rep ball_and_stick') == 0 and cmd.count_atoms('rep lines') == 10
     colors = _to_dict(menu.mol_color(cmd, 'm1'))
     assert 'ball and stick only' not in colors and 'by rep' in colors
+
+
+def test_scene_rows_are_typed_commands():
+    """4.106.5: the rows of Scene that called cmd.scene themselves showed a
+    traceback when there was no such scene. As typed commands they say it
+    in one line, and do what they did."""
+    from unittest import mock
+
+    from pymol._gui import PyMOLDesktopGUI
+
+    def rows(items):
+        for item in items:
+            if item[0] == "menu":
+                yield from rows(item[2])
+            elif item[0] == "command":
+                yield item
+
+    data = PyMOLDesktopGUI.get_menudata(mock.MagicMock(), cmd)
+    scene = next(items for _, label, items in data if label == "Scene")
+    other = ("Scenes", "Enable", "Optimize", "Read Only", "Disable")  # Cache
+    acting = {row[1]: row[2] for row in rows(scene) if row[1] not in other}
+    assert all(isinstance(c, str) and c.startswith("scene ") for c in acting.values())
+    assert acting["F5"] == "scene F5, clear"  # Recall, Store, Clear: the last
+
+    cmd.fragment("gly")
+    cmd.scene("a", "store")
+    cmd.scene("b", "store")
+    cmd.scene("a", "recall", animate=0)
+    cmd.do(acting["Insert After"])
+    new = cmd.get("scene_current_name")
+    assert cmd.get_scene_list() == ["a", new, "b"] and new not in "ab"
+    cmd.do(acting["Next [PgDn]"])
+    assert cmd.get("scene_current_name") == "b"
+    cmd.do(acting["Previous [PgUp]"])
+    assert cmd.get("scene_current_name") == new
+    cmd.do(acting["Delete"])
+    assert cmd.get_scene_list() == ["a", "b"]
