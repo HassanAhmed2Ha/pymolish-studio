@@ -84,8 +84,9 @@ def keep(_self=cmd, label=None):
     a step, this is its snapshot. Returns the kept step, or None."""
     global _warned
     _sync(_self)
+    step = _step  # read once: the thread that owns the step may end it
     if label is None:
-        label = _step[0] if _step else "change"
+        label = step[0] if step else "change"
     atoms = _self.count_atoms("all")
     if atoms > ATOMS:
         if not _warned:
@@ -100,27 +101,29 @@ def keep(_self=cmd, label=None):
     _undo.append(entry)
     _redo.clear()
     _trim()
-    if _step is not None and _step[1] is None:
-        _step[1] = entry
+    if step is not None and step[1] is None:
+        step[1] = entry
     return entry
 
 
 @contextlib.contextmanager
 def undoable(label, _self=cmd, eager=False):
     """One step of undo for what runs inside; nested, it adds nothing. A
-    step that fails is taken off again."""
+    step that fails is taken off again. Yields the step: the global one
+    may be ended by another thread, the one that opened it."""
     global _step, _ring
-    if _step is not None:
-        yield
+    step = _step
+    if step is not None:
+        yield step
         return
-    _step = [label, None]
+    _step = step = [label, None]
     redo = list(_redo)
     try:
         if eager and not keep(_self):
-            _step[1] = False
-        yield
+            step[1] = False
+        yield step
     except BaseException:
-        entry = _step[1]
+        entry = step[1]
         if entry and _undo and _undo[-1] is entry:
             _undo.pop()
             _redo[:] = redo
@@ -142,20 +145,20 @@ def paused():
         _step = outer
 
 
-def _run(func, args, kwargs, _self):
+def _run(func, args, kwargs, _self, step):
     """Run a command of CHANGE or AMBIENT inside a step: the first one keeps
     the snapshot, and takes it back if it fails (the parser goes on)."""
     entry = None
-    if _step[1] is None:
+    if step[1] is None:
         if not _self.get_setting_int("suspend_undo"):
-            entry = keep(_self, _step[0])
-        _step[1] = entry or False  # else not again in this step
+            entry = keep(_self, step[0])
+        step[1] = entry or False  # else not again in this step
     try:
         return func(*args, **kwargs)
     except BaseException:
         if entry and _undo and _undo[-1] is entry:
             _undo.pop()
-            _step[1] = None
+            step[1] = None
         raise
 
 
@@ -169,12 +172,13 @@ def _wrap(func, ambient):
         name = args[0] if args else kwargs.get(first)
         if isinstance(name, str) and name.startswith("_"):
             return func(*args, **kwargs)  # the program's own temporary names
-        if _step is not None:
-            return _run(func, args, kwargs, _self)
+        step = _step  # of another thread, too: a wizard's demo thread
+        if step is not None:
+            return _run(func, args, kwargs, _self, step)
         if ambient:
             return func(*args, **kwargs)
-        with undoable(label, _self):
-            return _run(func, args, kwargs, _self)
+        with undoable(label, _self) as step:
+            return _run(func, args, kwargs, _self, step)
 
     return command
 

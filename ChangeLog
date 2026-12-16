@@ -2,6 +2,18 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-16 pymolish-studio
+
+	* 4.106.3
+
+	* Wizard > Demo > Representations runs to its end
+	  - The demo stopped after it had built its eight copies and
+	    printed a TypeError: its thread starts inside the undo step
+	    of its menu row, and that step ended while the thread ran
+	    its first command. A command now keeps the step it began
+	    with. The same held for any script thread whose command
+	    ran while a command of the window ended.
+
 2026-12-15 pymolish-studio
 
 	* 4.106.2
