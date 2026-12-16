@@ -767,3 +767,21 @@ def test_mouse_mode_button_fills_the_row():
     assert shows("Editing")
     assert button.toolTip() == "Mouse mode: 3-Button Editing"
     cmd.edit_mode(0)
+
+
+@testing.requires("gui")
+def test_no_poll_while_a_movie_frame_renders(monkeypatch):
+    """4.106.4: while an export renders a frame (mpng modal=1, the Export
+    dialogs) the core answers no question; the panels asked every half
+    second and each time a traceback went to the terminal."""
+    import pymol
+
+    window = pymol.gui.get_qtwindow()
+    polled = []
+    monkeypatch.setattr(window.object_panel, "poll", lambda: polled.append(1))
+    monkeypatch.setattr(window.cmd, "get_modal_draw", lambda: 1)
+    window.update_feedback()
+    assert not polled
+    monkeypatch.setattr(window.cmd, "get_modal_draw", lambda: 0)
+    window.update_feedback()
+    assert polled

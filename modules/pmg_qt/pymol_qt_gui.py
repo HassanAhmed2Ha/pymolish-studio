@@ -1219,6 +1219,8 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
                     callback(current_value)
 
         self.feedback_timer.start(500)
+        if self.cmd.get_modal_draw():
+            return  # a movie frame renders: the core answers no panel
         self.object_panel.poll()
         self.scene_panel.poll()
         self.timeline_panel.poll()

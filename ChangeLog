@@ -4,6 +4,18 @@ CHANGE LOG
 
 2026-12-16 pymolish-studio
 
+	* 4.106.4
+
+	* Movie export: no tracebacks from the panels
+	  - While an export renders a frame (`mpng ..., modal=1`, the
+	    Export dialogs of File and of the Timeline) the panels of
+	    the window asked the core every half second, and each time
+	    a traceback ("APIEnterNotModal") went to the terminal.
+	    They wait until the frame is done. The frames were written
+	    before as well.
+
+2026-12-16 pymolish-studio
+
 	* 4.106.3
 
 	* Wizard > Demo > Representations runs to its end
