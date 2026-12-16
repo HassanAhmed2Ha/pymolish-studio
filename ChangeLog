@@ -4,6 +4,15 @@ CHANGE LOG
 
 2026-12-16 pymolish-studio
 
+	* 4.106.6
+
+	* File > Working Directory > File Browser no longer holds the window
+	  - The window did not answer until the file browser, or the
+	    program the desktop opens for a folder, was closed. It is
+	    started on its own now.
+
+2026-12-16 pymolish-studio
+
 	* 4.106.5
 
 	* Scene menu: a missing scene is one line, not a traceback

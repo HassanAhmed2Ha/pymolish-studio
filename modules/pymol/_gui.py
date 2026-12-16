@@ -4,6 +4,7 @@ PyMOL GUI Data (toolkit independant)
 
 import sys
 import os
+import subprocess
 import webbrowser
 
 # Display > Sequence Mode and the lists of the Sequence tab: setting, name of
@@ -153,7 +154,7 @@ class PyMOLDesktopGUI(object):
                 ('command', 'Run Script...',        self.file_run),
                 ('menu', 'Working Directory', [
                     ('command', 'Change...',        self.cd_dialog),
-                    ('command', 'File Browser',     lambda: self.cmd.system(file_browser_cmd)),
+                    ('command', 'File Browser',     lambda: subprocess.Popen(file_browser_cmd, shell=True)),
                 ]),
                 ('separator',),
                 ('command', 'Edit pymolrc',         self.edit_pymolrc),
