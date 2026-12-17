@@ -410,6 +410,17 @@ class build_ext_pymol(build_ext):
 class build_py_pymol(build_py):
     def run(self):
         build_py.run(self)
+        # setuptools copies into build/ and never removes: a module deleted
+        # from the source was installed again by every later build.
+        # ponytail: modules only; a deleted data file of a package (a .ui
+        # form) stays until build/ is removed. Upgrade: prune all but the
+        # outputs of build_py and build_ext.
+        kept = {os.path.abspath(f) for f in self.get_outputs(include_bytecode=False)}
+        pattern = os.path.join(self.build_lib, "**", "*.py")
+        for path in glob.glob(pattern, recursive=True):
+            if os.path.abspath(path) not in kept:
+                print("removing stale", path)
+                os.remove(path)
 
 
 class install_pymol(install):

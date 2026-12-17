@@ -4,6 +4,19 @@ CHANGE LOG
 
 2026-12-17 pymolish-studio
 
+	* 4.106.10
+
+	* Build: a module deleted from the source is no longer installed
+	  - A build over an existing build/ folder installed modules
+	    that the source no longer had (here: `pmg_qt/object_table.py`
+	    and `pmg_qt/scene_bin_gui.py`, deleted weeks ago). setuptools
+	    copies into build/ and never removes. The build now removes
+	    such modules from build/, and the next install takes them
+	    out of site-packages. A fresh build (CI, the release
+	    bundles) never had them.
+
+2026-12-17 pymolish-studio
+
 	* 4.106.9
 
 	* Sequence tab: no error when it is shown during a movie export
