@@ -4,6 +4,16 @@ CHANGE LOG
 
 2026-12-17 pymolish-studio
 
+	* 4.106.9
+
+	* Sequence tab: no error when it is shown during a movie export
+	  - Switching to the Sequence tab while an export rendered a
+	    frame (`mpng ..., modal=1`, the Export dialogs) raised
+	    "APIEnterNotModal" with a traceback in the terminal. The
+	    tab waits for the frame and shows its rows after it.
+
+2026-12-17 pymolish-studio
+
 	* 4.106.8
 
 	* cmd.system: async_=1 runs the command

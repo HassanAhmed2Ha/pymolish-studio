@@ -155,7 +155,9 @@ class SequenceTab(QtWidgets.QAbstractScrollArea):
         super().changeEvent(event)
 
     def showEvent(self, event):
-        self.refresh()
+        # while a movie frame renders the core answers no one: poll() comes
+        if not self.cmd.get_modal_draw():
+            self.refresh()
 
     def paintEvent(self, event):
         if not self.state:  # not shown yet
