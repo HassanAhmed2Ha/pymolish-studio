@@ -82,3 +82,33 @@ def test_fetch_actions_send_what_the_registered_command_takes(action, name):
     sent = parent.cmd.do.call_args[0][0]
     assert sent == name + ' P01542, async_=1'
     assert 'async_' in inspect.signature(cmd.keyword[name][0]).parameters
+
+
+def test_get_pdb_dialog_opens_without_qt_warnings(request):
+    """4.106.7: the two lists that are filled from the network had their
+    addItems as the slot, and Qt warned twice each time the dialog opened
+    ("Cannot add dynamic method"). No network: the lists fill on a code."""
+    import os
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    import shiboken6
+
+    from pmg_qt.pymol_qt_gui import PyMOLQtGUI
+    from pymol import cmd
+    from pymol.Qt import QtCore, QtWidgets
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+
+    class Window(QtWidgets.QWidget):
+        load_form = PyMOLQtGUI.load_form
+
+    window, warnings = Window(), []
+    window.cmd = cmd
+    request.addfinalizer(lambda: shiboken6.delete(window))
+    before = QtCore.qInstallMessageHandler(lambda *args: warnings.append(args[-1]))
+    try:
+        file_dialogs.file_fetch_pdb(window)
+    finally:
+        QtCore.qInstallMessageHandler(before)
+    # the offscreen platform has a warning of its own about size hints
+    assert [w for w in warnings if "libpyside" in w] == []

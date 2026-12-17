@@ -2,6 +2,16 @@
 CHANGE LOG
 =========================================================================
 
+2026-12-17 pymolish-studio
+
+	* 4.106.7
+
+	* Get PDB dialog: no Qt warnings
+	  - Each time the dialog opened, Qt printed two warnings to the
+	    terminal ("Cannot add dynamic method addItems"), for the
+	    lists of assemblies and of chains. The lists were filled
+	    all the same, and are.
+
 2026-12-16 pymolish-studio
 
 	* 4.106.6

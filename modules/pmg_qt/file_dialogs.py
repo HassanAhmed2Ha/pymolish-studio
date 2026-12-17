@@ -364,8 +364,12 @@ def file_fetch_pdb(parent):
         form._dialog.close()
 
     # async events
-    update_assemblies = AsyncFunc(_get_assemblies, form.input_assembly.addItems)
-    update_chains = AsyncFunc(_get_chains, form.input_chain.addItems)
+    # not the method itself as the slot: Qt warned twice per dialog that it
+    # cannot add "addItems(PyObject)" to a combo box made from the .ui file
+    update_assemblies = AsyncFunc(
+        _get_assemblies, lambda names: form.input_assembly.addItems(names))
+    update_chains = AsyncFunc(
+        _get_chains, lambda names: form.input_chain.addItems(names))
 
     # hook up events
     form.input_code.textChanged.connect(code_changed)
