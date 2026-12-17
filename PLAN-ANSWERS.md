@@ -11,6 +11,31 @@ the text of each answer is unchanged. "Open, order N" follows the roadmap of
 2026-12-07. "Finished steps" and "Finished milestones of open steps" are
 sections of `PLAN-DONE.md`.
 
+## Decision 158
+
+Answered by the user on **2026-12-17**, with the request for a row in the
+C menu that picks a palette and then one of its colors. Asked: what such
+a pick paints.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 158 | **All atoms** (recommended), as the named colors of the C menu do (reds > red). The user first answered "carbons only" and changed it a few minutes later: "make the color change for all atoms not carbons only". Not chosen: carbons only, as the Palette button of the toolbar colors, with N, O and S left in their element colors. | 4.108.0. |
+
+Asked with it: which fault the request meant, since a color of the C menu
+did repaint the object here after a palette was picked. Answer: the color
+of the C menu is ignored. That did not show here and is open: "Waiting
+for the user" of `PLAN.md`. What did show, and is fixed in 4.107.1: a
+click on the palette that is active already did nothing.
+
+Chosen while building, without a question: the row is named "palettes"
+and stands last in the color list, before "ramps"; a color is labeled by
+its place (01, 02, ...) with a swatch; the row is in every color list of
+the menus, not in the C menu alone; the color is passed by value, not as
+`<palette>_03`, so the pick neither defines colors nor changes the active
+palette, and a later edit of a palette of the user's does not reach what
+was colored; "PyMOL default" is not listed, its colors being in the named
+groups. To change: `palette_colors` in `modules/pymol/menu.py`.
+
 ## Decision 157
 
 Answered by the user on **2026-12-17**. Asked after the fixes of that day:

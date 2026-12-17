@@ -2,7 +2,12 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-17: 4.107.0.** A movie export that
+**Shipped state, checked 2026-12-17: 4.108.0.** The C menu of an object
+or selection, and every other color list of the menus, ends with
+"palettes": a palette, then one of its colors by its place; all atoms get
+it, and the active palette stays. A click on the active palette of the
+Palette button applies it again (4.107.1). Suite at 4.108.0: 1310 passed,
+222 skipped. Before it, 4.107.0: a movie export that
 renders its frames in the draw loop (File > Export Movie, `mpng` or
 `movie.produce` with `modal=1`) shows a dialog, modal for the program,
 with "Rendering movie frame 37 of 240", a bar and Stop; before, nothing
@@ -212,6 +217,8 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.108.0 | Color menus: a last row "palettes" with one submenu per palette (built-in and the user's) and its colors as 01, 02, ...; in the C menu all atoms get the color (`cmd.color_deep` with 0xRRGGBB), under by rep one representation; the active palette is not changed (a request, step 11, answer 158). |
+| 4.107.1 | Fix, no feature: a click or Enter on the palette that is active already recolors the objects again. |
 | 4.107.0 | Movie export: a progress dialog, modal for the program, with the frame count and Stop (`cmd.interrupt`), shown by `update_feedback` while `cmd.get_modal_draw()` holds; File > Export Movie asks for it at once (a request, step 19). |
 | 4.106.1 to 4.106.10 | Fixes, no feature: sequence fit with several chains, `look` in the window, undo from a thread, no panel polls during a movie export, Scene menu rows, File Browser, the Get PDB dialog, `cmd.system` with `async_=1`, the Sequence tab during an export, stale modules in `build/`. |
 | 4.106.0 | Packages for Debian and Ubuntu (5e): `packaging/build_deb.sh` and a CI step make `pymolish-<version>-amd64.deb` from the Linux bundle (/opt/pymolish, menu entry); `debian/`, `packaging/ppa.sh` and `packaging/test_deb.sh` make and check the source package for a Launchpad PPA (Ubuntu 26.04, 26.10). No change to the program. |

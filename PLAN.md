@@ -1,6 +1,13 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-17 at **4.107.0**. A request of 2026-12-16 and 17, not a
+Updated 2026-12-17 at **4.108.0**. A request of that day, not a plan
+slice: the C menu ends with a row "palettes", where a palette and then
+one of its colors is picked, and all atoms get it (4.108.0, answer 158;
+[the note in plan 11](docs/plans/11-color-palettes.md)); a click on the
+active palette of the Palette button applies it again (4.107.1). The
+fault reported with the request, a color of the C menu that does nothing
+after a palette was picked, did not show here: see "Waiting for the
+user". Before it, a request of 2026-12-16 and 17, not a
 plan slice: the window was tried for errors, the fixes are 4.106.3 to
 4.106.10 (`ChangeLog`), and a movie export from File > Export Movie shows
 a progress dialog with a Stop button and keeps the window behind it from
@@ -184,8 +191,8 @@ on conda" with the account `adrian-jasinski` at anaconda.org:
 
 Answered questions are in
 [PLAN-ANSWERS.md](PLAN-ANSWERS.md), newest first; the last were
-[154 and 155](PLAN-ANSWERS.md#decisions-154-and-155) on
-2026-12-09. Question 138 (signing provider) is **deferred**, not open:
+[157](PLAN-ANSWERS.md#decision-157) and
+[158](PLAN-ANSWERS.md#decision-158) on 2026-12-17. Question 138 (signing provider) is **deferred**, not open:
 it comes back when the user asks for signing
 ([5d](docs/plans/05-builds-binaries.md#choices-before-implementation)).
 
@@ -197,6 +204,18 @@ and the permission check refused to run it. Allow it, or install it
 
 The following checks remain:
 
+- **Send the steps of the color fault** (2026-12-17). You reported that a
+  color picked in the C menu of the Objects panel does not change the
+  object once a palette was picked, and confirmed that it is the C menu
+  color that is ignored. It did not show here in 4.107.0: after Palette >
+  Vivid, C > reds > red painted the object red in the real window (1tii
+  and 1hsg; by script, and with mouse clicks on the Palette list, the C
+  chip and the menu rows), also with a palette saved from an earlier
+  start, with your palette `blue_shades`, and for each of the 80 named
+  colors under each of the 11 palettes without a window. Needed: the
+  file, the row (an object, a selection or "all"), the menu row, what is
+  shown (cartoon, sticks, surface, a preset) and whether the line
+  "Executive: Colored ..." comes in the log.
 - The browser page is live since 2026-12-04:
   <https://adrian-jasinski.github.io/pymolish-wasm/>, with the 4.103.0
   wheel; the landing page and your personal page link to it. Pull request
@@ -229,7 +248,7 @@ The following checks remain:
   release v4.106.0 is on the Releases page, all on 2026-12-10 (read from
   GitHub on 2026-12-17). Branch `feature19` is local and not pushed: two
   documentation commits (README, landing page), the fixes 4.106.1 to
-  4.106.10, 4.107.0 and the plan commit of 2026-12-17. Its commits have
+  4.106.10, 4.107.0, 4.107.1, 4.108.0 and the plan commits of 2026-12-17. Its commits have
   other ids than those of `origin/master`: the two share no commit after
   2026-11-05, so a pull request from it would not merge as the earlier
   ones did. How the two come together is yours to decide; nothing was
