@@ -1,6 +1,12 @@
 # pymolish-studio — current roadmap
 
-Updated 2026-12-09 at **4.106.0**. A request of that day: packages for
+Updated 2026-12-17 at **4.107.0**. A request of 2026-12-16 and 17, not a
+plan slice: the window was tried for errors, the fixes are 4.106.3 to
+4.106.10 (`ChangeLog`), and a movie export from File > Export Movie shows
+a progress dialog with a Stop button and keeps the window behind it from
+input (4.107.0, answer 157; [the note in plan 19](docs/plans/19-movie-timeline.md)).
+The Export button of the Timeline panel has no such dialog. Before it,
+4.106.0 of 2026-12-09, a request of that day: packages for
 Debian and Ubuntu (5e, answers 154 and 155). The Linux bundle also comes
 as a .deb on the Releases page, and `debian/` is a source package for a
 Launchpad PPA, for Ubuntu 26.04 and 26.10. Nothing is uploaded: the
@@ -29,8 +35,9 @@ menus of `pymol.menu`, and saving to the browser's downloads. Since
 4.106.0 wheel with its presets, and starts with 1hpv, which has a ligand
 and two chains and has the Palette and Background buttons (commit `d8739d3`, pushed by
 the user that day; `ca47458` and `f7e50b8`, local):
-its Pages run 48536941746 failed with "release not found", so the live
-page stays as it was until release v4.106.0 exists. Release
+its Pages run 48536941746 failed with "release not found". Release
+v4.106.0 exists since 2026-12-10; no Pages run came after it (read
+2026-12-17), so the live page is as it was. Release
 v4.103.0 still has no macOS bundle (checked 2026-12-07), and CI builds
 none since 2026-12-10: the user had the macOS job removed, because GitHub
 gave it no runner (commit `67da97b9`). Mac users build from source. Answered
@@ -218,19 +225,25 @@ The following checks remain:
   and install it on a desktop of yours (`sudo apt install ./pymolish-<version>-amd64.deb`):
   it was tried here only in an Ubuntu 26.04 container without a screen,
   with a bundle of an old local build.
-- Branch `feature18` is pushed and pull request 18 is open (checked
-  2026-12-10; the commits of that day are local, among them `67da97b9`,
-  which removes the macOS job): it holds the
-  plan commits, 4.104.0, 4.105.0 and 4.106.0 on top of master's merge of
-  pull request 17. Its CI run 48507238513 had passed every job but the
-  two macOS ones, which waited for a runner. Push the branch: the next
-  run has no macOS job. Then merge it: master's CI
-  and release v4.106.0 come only after that.
-- Then push `main` of `pymolish-wasm` (two commits are local: `ca47458`,
-  1hpv at the start; `f7e50b8`, Palette and Background). You pushed
+- Pull request 18 is merged, master's CI run 48542192955 passed and
+  release v4.106.0 is on the Releases page, all on 2026-12-10 (read from
+  GitHub on 2026-12-17). Branch `feature19` is local and not pushed: two
+  documentation commits (README, landing page), the fixes 4.106.1 to
+  4.106.10, 4.107.0 and the plan commit of 2026-12-17. Its commits have
+  other ids than those of `origin/master`: the two share no commit after
+  2026-11-05, so a pull request from it would not merge as the earlier
+  ones did. How the two come together is yours to decide; nothing was
+  pushed in the run of 2026-12-17.
+- Try File > Export Movie As > MPEG... on a long movie and press Stop:
+  the progress dialog of 4.107.0 was tried on WSLg only.
+- Push `main` of `pymolish-wasm` (two commits are local: `ca47458`,
+  1hpv at the start; `f7e50b8`, Palette and Background; read
+  2026-12-17). You pushed
   `d8739d3` (toolbar icons, wheel 4.106.0) and your `0a6b54a` on
   2026-12-10: the Pages run 48536941746 failed with "release not found",
-  because the workflow takes the wheel from release v4.106.0. The live
+  because the workflow takes the wheel from release v4.106.0, which
+  came 43 minutes later. No run followed (read 2026-12-17); the push
+  starts one. The live
   page was left as it is. Look at the icons first if you like: put the wheel in
   `wheels/` and serve the folder (README of `pymolish-wasm`).
 - Look at the themes graphite and forest and at "wired cylinders" in the

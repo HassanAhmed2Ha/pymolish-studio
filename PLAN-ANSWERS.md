@@ -11,6 +11,25 @@ the text of each answer is unchanged. "Open, order N" follows the roadmap of
 2026-12-07. "Finished steps" and "Finished milestones of open steps" are
 sections of `PLAN-DONE.md`.
 
+## Decision 157
+
+Answered by the user on **2026-12-17**. Asked after the fixes of that day:
+during File > Export Movie the core refuses every call but the export's
+own, and in a 3000 frame export 25 of 78 actions in the window raised
+"APIEnterNotModal", from 16 places in the code. Guarding each place is
+many small changes; the question was how the window behaves meanwhile.
+
+| No. | Decision | State |
+| --- | --- | --- |
+| 157 | **A progress dialog** (recommended): modal for the program, with the frame count and a Stop button that interrupts the export. Not chosen: the window drops mouse and key input during the export and shows the red Abort button next to the command line (a fix, no new dialog); or the window stays as it is and a refused action prints one line in place of a traceback, with no way to stop the export. | 4.107.0. |
+
+Chosen while building, without a question: the button reads "Stop"; the
+dialog is the one of Qt (`QProgressDialog`), shown from the feedback timer,
+so an export typed on the command line gets it too, up to 0.5 s late; the
+Export button of the Timeline panel was left as it is, since its file had
+changes of the user's that were not committed. To change: `show_export` in
+`modules/pmg_qt/pymol_qt_gui.py`.
+
 ## Decisions 154 and 155
 
 Answered by the user on **2026-12-09**, on the request for a deb package

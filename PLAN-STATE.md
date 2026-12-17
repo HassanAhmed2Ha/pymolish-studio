@@ -2,7 +2,18 @@
 
 [Back to the roadmap](PLAN.md).
 
-**Shipped state, checked 2026-12-09: 4.106.0.** Packages for Debian and
+**Shipped state, checked 2026-12-17: 4.107.0.** A movie export that
+renders its frames in the draw loop (File > Export Movie, `mpng` or
+`movie.produce` with `modal=1`) shows a dialog, modal for the program,
+with "Rendering movie frame 37 of 240", a bar and Stop; before, nothing
+showed and a click in the window raised "APIEnterNotModal". The Export
+button of the Timeline panel has no dialog. 4.106.1 to 4.106.10 are
+fixes, each with its entry in `ChangeLog`: among them the Scene menu
+rows, File Browser, the Get PDB dialog, `cmd.system` with `async_=1`,
+undo from a thread, and a build that no longer installs a module the
+source has lost. Suite at 4.107.0: 1309 passed, 222 skipped.
+
+At 4.106.0 (2026-12-09), packages for Debian and
 Ubuntu (5e): the Linux bundle as a .deb for the Releases page, and a
 `debian/` source package for the PPA `adekshlaq/pymolish`, for Ubuntu
 26.04 and 26.10, which uses the Python and PySide6 of the distribution.
@@ -78,7 +89,8 @@ and it starts with 1hpv (a ligand between two chains) in place of 1tii
 and has the Palette and Background buttons of the desktop's toolbar
 (`pymolish-wasm` commit `d8739d3`, pushed; `ca47458` and `f7e50b8`, local;
 its test: 43 checks pass; the Pages run of the push failed for lack of the
-release); the live page stays on 4.103.0 until release v4.106.0 exists.
+release); release v4.106.0 exists since 2026-12-10, no Pages run came
+after it (read 2026-12-17), and the live page is as it was.
 Release v4.103.0 was published by hand without a macOS
 bundle (no macOS runner on GitHub that day) and still has none on
 2026-12-07. Since 2026-12-10 CI has no macOS job (commit `67da97b9`, on
@@ -200,6 +212,8 @@ since 4.97.0, the unsigned per-user installer (answer 137 A); signing
 | 4.98.0 | Movie button moved from the action toolbar to the row under the object list, after SEQ; the row fills its width, the mouse mode button taking the spare width (a request, step 32). |
 | 4.98.1 | Build: the core as a Pyodide wheel (Emscripten, WebGL 2, GLSL ES 3.00 shaders); CI job `build-Pyodide` with a Node smoke test; the wheel joins the release (40b). |
 | 4.98.2 | No feature on desktops: in WebGL 2 spheres, surfaces and labels draw; the surface transparency sort takes the shaders' matrix instead of asking GL (40b). |
+| 4.107.0 | Movie export: a progress dialog, modal for the program, with the frame count and Stop (`cmd.interrupt`), shown by `update_feedback` while `cmd.get_modal_draw()` holds; File > Export Movie asks for it at once (a request, step 19). |
+| 4.106.1 to 4.106.10 | Fixes, no feature: sequence fit with several chains, `look` in the window, undo from a thread, no panel polls during a movie export, Scene menu rows, File Browser, the Get PDB dialog, `cmd.system` with `async_=1`, the Sequence tab during an export, stale modules in `build/`. |
 | 4.106.0 | Packages for Debian and Ubuntu (5e): `packaging/build_deb.sh` and a CI step make `pymolish-<version>-amd64.deb` from the Linux bundle (/opt/pymolish, menu entry); `debian/`, `packaging/ppa.sh` and `packaging/test_deb.sh` make and check the source package for a Launchpad PPA (Ubuntu 26.04, 26.10). No change to the program. |
 | 4.105.0 | S > cartoon: default, cylinders, wired cartoon, wired cylinders, spring, each setting wire and cylinders; Presets > cartoon: "wired cartoon", "wired cylinders", "contour cartoon" without surface and "contour cartoon with surface"; themes graphite and forest. |
 | 4.104.0 | Tasks > Prepare Ligands... (42b): the result is a group with one object per ligand, its structures as states; the first ligand shown, the others switched off. |
