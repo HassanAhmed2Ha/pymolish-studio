@@ -654,6 +654,7 @@ def file_save_mpeg(parent, _preselect=None):
                     quality=form.input_quality.value(),
                     mode=mode, encoder=encoder,
                     quiet=0, modal=1)
+        parent.update_feedback()  # its progress dialog, before the next click
 
     def set_resolution(height):
         w, h = form.input_width.value(), max(1, form.input_height.value())

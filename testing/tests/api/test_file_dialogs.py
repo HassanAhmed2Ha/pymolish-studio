@@ -112,3 +112,53 @@ def test_get_pdb_dialog_opens_without_qt_warnings(request):
         QtCore.qInstallMessageHandler(before)
     # the offscreen platform has a warning of its own about size hints
     assert [w for w in warnings if "libpyside" in w] == []
+
+
+def test_export_progress_dialog(request):
+    """4.107.0: while a movie export renders its frames in the draw loop
+    the core refuses every other call, and nearly every click in the window
+    ended in a traceback. A dialog that is modal for the whole program
+    shows the frame and has the only button that works then: Stop."""
+    import os
+
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    import shiboken6
+
+    from pmg_qt.pymol_qt_gui import PyMOLQtGUI
+    from pymol.Qt import QtCore, QtWidgets
+
+    app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
+
+    class Window(QtWidgets.QWidget):
+        show_export = PyMOLQtGUI.show_export
+        hide_export = PyMOLQtGUI.hide_export
+        export_progress = None
+        cmd = mock.Mock()
+
+    window = Window()
+    request.addfinalizer(lambda: shiboken6.delete(window))
+    window.hide_export()  # no export: nothing to hide
+    window.show_export([])
+    dialog = window.export_progress
+    assert dialog.isVisible()
+    assert dialog.windowModality() == QtCore.Qt.WindowModality.ApplicationModal
+    assert dialog.labelText() == "Rendering movie frames…"
+    assert dialog.maximum() == 0  # no count yet: a busy bar
+    line = " Movie: frame   37 of  240, 0.21 sec. (0:00:42 - 0:00:50 to go)."
+    window.show_export([line, " Other feedback."])
+    assert window.export_progress is dialog
+    assert dialog.labelText() == "Rendering movie frame 37 of 240"
+    assert (dialog.value(), dialog.maximum()) == (37, 240)
+    window.show_export([line.replace(" 37 ", "240 ")])  # the last frame
+    assert dialog.isVisible() and not Window.cmd.interrupt.called
+
+    stop = dialog.findChild(QtWidgets.QPushButton)
+    assert stop.text() == "Stop"
+    stop.click()
+    assert Window.cmd.interrupt.call_count == 1
+    window.show_export([])  # it still renders: the dialog is back
+    assert dialog.isVisible()
+
+    window.hide_export()  # the export is over
+    assert window.export_progress is None and not dialog.isVisible()
+    assert Window.cmd.interrupt.call_count == 1  # hiding is not Stop

@@ -131,6 +131,7 @@ class PyMOLQtGUI(QtWidgets.QMainWindow, pymol._gui.PyMOLDesktopGUI):
         self.dialog_png = None
         self.advanced_settings_dialog = None
         self.props_panel = None
+        self.export_progress = None
         self.builder = None
         self.shortcut_menu_filter_dialog = None
 
@@ -1220,7 +1221,9 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
 
         self.feedback_timer.start(500)
         if self.cmd.get_modal_draw():
-            return  # a movie frame renders: the core answers no panel
+            # a movie frame renders: the core answers no panel
+            return self.show_export(feedback)
+        self.hide_export()
         self.object_panel.poll()
         self.scene_panel.poll()
         self.timeline_panel.poll()
@@ -1236,6 +1239,39 @@ PyMOL> color ye<TAB>    (will autocomplete "yellow")
             self._ligand_key = key
             self.action_toolbar.set_ligand(bool(self.cmd.count_atoms(
                 'organic and not polymer and enabled')))
+
+    def show_export(self, lines):
+        '''The progress of a movie export that renders its frames in the
+        draw loop (mpng modal=1). Until the last frame the core refuses
+        every other call, so the dialog is modal for the whole program:
+        no panel, menu or shortcut can ask. Stop interrupts the export.
+        lines: the feedback of this tick, for "frame 3 of 240".'''
+        dialog = self.export_progress
+        if dialog is None:
+            dialog = self.export_progress = QtWidgets.QProgressDialog(
+                'Rendering movie frames…', 'Stop', 0, 0, self)
+            dialog.setWindowTitle('Movie export')
+            dialog.setWindowModality(Qt.WindowModality.ApplicationModal)
+            dialog.setAutoClose(False)
+            dialog.setAutoReset(False)
+            dialog.canceled.connect(self.cmd.interrupt)
+        for line in reversed(lines or ()):
+            found = re.search(r'frame\s+(\d+) of\s+(\d+)', line)
+            if found:
+                frame, frames = map(int, found.groups())
+                dialog.setLabelText(
+                    'Rendering movie frame %d of %d' % (frame, frames))
+                dialog.setMaximum(frames)
+                dialog.setValue(frame)
+                break
+        dialog.show()
+
+    def hide_export(self):
+        dialog, self.export_progress = self.export_progress, None
+        if dialog is not None:
+            dialog.reset()  # not close(): that is Stop, and interrupts
+            dialog.hide()
+            dialog.deleteLater()
 
     def doPrompt(self):
         self.doTypedCommand(self.command_get())

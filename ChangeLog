@@ -4,6 +4,24 @@ CHANGE LOG
 
 2026-12-17 pymolish-studio
 
+	* 4.107.0
+
+	* Movie export: a progress dialog with a Stop button
+	  - File > Export Movie showed nothing while it rendered, and
+	    until its last frame the core refuses every other call: a
+	    click on an object row, a quick-select button, Undo, Orient
+	    or a typed command raised "APIEnterNotModal" in the log.
+	    A dialog now shows "Rendering movie frame 37 of 240" with a
+	    bar, and the window behind it takes no input until the
+	    export ends. Stop ends the export after the current frame;
+	    png frames written so far stay.
+	  - The dialog is for an export that renders in the draw loop
+	    (`mpng` or `movie.produce` with modal=1, also typed). The
+	    Export button of the Timeline panel renders ray-traced
+	    frames the old way: the window waits, without a dialog.
+
+2026-12-17 pymolish-studio
+
 	* 4.106.10
 
 	* Build: a module deleted from the source is no longer installed
