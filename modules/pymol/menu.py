@@ -696,10 +696,27 @@ def all_colors_generic(self_cmd, expr):
         ]]
         for (gn, c_list) in all_colors_list
     ]
+    r += [[ 0, '', '' ], [ 1, 'palettes', palette_colors(expr) ]]
     ramps = colorramps(self_cmd, expr)
     if ramps:
         r += [[ 0, '', '' ], [ 1, 'ramps', ramps ]]
     return r
+
+def palette_colors(expr):
+    # the palettes of the Palette button, and under each its colors in the
+    # order it gives them out. As 0xRRGGBB: only the active palette has its
+    # colors defined by name.
+    from . import palettes
+
+    def code(color):  # the \RGB of a label: one digit per channel
+        return '\\%d%d%d' % tuple(
+            round(int(color[i:i + 2], 16) / 255 * 9) for i in (0, 2, 4))
+
+    return [[ 2, 'Palettes', '' ]] + [
+        [ 1, code(colors[0]) + name, [[ 2, name.capitalize(), '' ]] + [
+            [ 1, '%s%02d' % (code(color), n), expr.format('0x' + color) ]
+            for n, color in enumerate(colors, 1) ]]
+        for name, (_, colors) in palettes.PALETTES.items() ]
 
 def all_colors(self_cmd, sele):
     expr = 'cmd.color_deep("{0}", ' + repr(sele) + ', 0)'

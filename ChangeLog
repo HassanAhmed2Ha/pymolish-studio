@@ -4,6 +4,24 @@ CHANGE LOG
 
 2026-12-17 pymolish-studio
 
+	* 4.108.0
+
+	* Color menu: one color of a palette
+	  - The C menu of an object or selection has a new last row,
+	    "palettes": pick a palette (vivid, deep, ... and your own),
+	    then one of its colors by its place, 01, 02, 03 and so on.
+	    All atoms get that color, as with reds > red. The palette
+	    need not be the active one, and the active palette does not
+	    change.
+	  - The same row is in every color list of the menus: under
+	    "by rep" for one representation (cartoon, surface, ...) and
+	    for the negative color of a mesh or surface.
+	  - The color is applied by its value (0xRRGGBB), not by the
+	    name <palette>_03: a later edit of a palette of your own
+	    does not change what was colored this way.
+
+2026-12-17 pymolish-studio
+
 	* 4.107.1
 
 	* Palette button: a click on the active palette applies it again

@@ -312,6 +312,7 @@ settings (and the one for sticks) for the whole scene.
 | spectrum | Rainbow along the chain; shades; by B factor; by surface area |
 | auto | The next palette color; by obj gives each object one |
 | reds ... grays | One named color |
+| palettes | One color of a palette: pick the palette, then its color 01, 02, 03 ...; all atoms get it |
 
 shades gives one color from light to dark: under by chain one shade per
 chain, under spectrum light to dark along each chain. by rep sets a color
