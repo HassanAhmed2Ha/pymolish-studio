@@ -4,6 +4,18 @@ CHANGE LOG
 
 2026-12-17 pymolish-studio
 
+	* 4.107.1
+
+	* Palette button: a click on the active palette applies it again
+	  - After an object got another color (C > reds > red), a click
+	    on the palette that was active already did nothing: the list
+	    only acted when another row became the current one. To get
+	    the palette colors back one had to pick another palette and
+	    then the first one again. A click or Enter on the active row
+	    now recolors like the first pick.
+
+2026-12-17 pymolish-studio
+
 	* 4.107.0
 
 	* Movie export: a progress dialog with a Stop button

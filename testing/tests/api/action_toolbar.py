@@ -461,6 +461,18 @@ def test_palette():
         assert view.currentItem().data(role) == "soft"
         assert cmd.count_atoms("elem C & color deep_01") == 3
 
+        # a click on the palette that is active already applies it again
+        cmd.color("red", "ala")
+        with mock.patch.object(theme, "set_object_palette"):
+            view.itemClicked.emit(view.currentItem())
+        assert cmd.count_atoms("elem C & color soft_01") == 3
+        # one click on another row: applied once, not once per signal
+        bar.colors.menu().aboutToShow.emit()
+        with mock.patch.object(theme, "set_object_palette") as save:
+            view.setCurrentRow(names.index("deep"))
+            view.itemClicked.emit(view.currentItem())
+        save.assert_called_once_with("deep")
+
         # without -k the saved palette is back at start
         cmd.palette("default")
         with (
