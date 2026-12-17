@@ -38,7 +38,13 @@ def testPaste():
     # partly functional command (?)
 
 
-def testSystem():
-    cmd.system
-    pytest.skip("TODO")
+def testSystem(tmp_path):
+    os.chdir(tmp_path)
+    cmd.system("echo x > now.txt")
+    assert os.path.exists("now.txt")
+    # 4.106.8: the thread called the core without the PyMOL handle and
+    # ended in a TypeError before it ran anything
+    thread = cmd.system("echo x > later.txt", async_=1)
+    thread.join(30)
+    assert os.path.exists("later.txt")
 
