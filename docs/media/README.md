@@ -86,14 +86,15 @@ What is not a plain screenshot, and why:
 | `img/scenes-panel.png` | Scenes and movies | `e_movie.py` | Scenes > Add; ligand_next; Add. Cut to the left part | 1650 x 840, 402 KB |
 | `img/timeline.png` | README, Scenes and movies, docs home | `e_movie.py` | After the clip: Tour > Every scene, Add > Turn 360°, the turn dragged to 4 s | 2205 x 1200, 666 KB |
 | `img/chat-setup.png` | Assistant | `f_chat.py` | The Chat tab, no key in the environment, no sign-in. Cut to the tab | 1920 x 282, 36 KB |
-| `img/window-look.png` | README, Getting started | `g_tasks.py` | After the first clip: File > Get PDB... > 4hhb; Presets > cartoon > contour cartoon; Palette > Pastel; C > by chain > by chain(elem C) in the row of 4hhb; Background > Night; orient | 1920 x 1200, 228 KB |
+| `img/window-look.png` | Getting started, docs home | `g_tasks.py` | After the first clip: File > Get PDB... > 4hhb; Presets > cartoon > contour cartoon; Palette > Pastel; C > by chain > by chain(elem C) in the row of 4hhb; Background > Night; orient | 1920 x 1200, 228 KB |
+| `img/window-heme-2d.png` | README | none: a picture of the window taken by hand on 2026-12-18 | Not scripted. It shows 4hhb as a blue cartoon under a mesh, the hemes as balls and sticks, and HEM A142 in the panel Ligand 2D | 2752 x 1318, 1089 KB |
 | `img/tasks-prepare-structure.png` | README, Editing and analysis, docs home | `g_tasks.py` | 1oky; Tasks > Prepare Structure...; the Tasks window alone | 1056 x 1020, 196 KB |
 | `img/tasks-prepare-ligands.png` | Editing and analysis | `g_tasks.py` | Tasks > Prepare Ligands...; three lines typed into Ligands; the Tasks window alone | 1056 x 1020, 106 KB |
 | `img/tasks-ligands-result.png` | README, Editing and analysis, docs home | `g_tasks.py` | After the last clip: Prepare, the Tasks window closed, caffeine and ibuprofen switched off by a click on their rows; the light is still the one of contour cartoon | 1920 x 1200, 162 KB |
 
-Three pictures are over the 500 KB aimed for (`ligand-2d-pocket.png`,
-`sequence-tab.png` and `timeline.png`): scaling them down made the files
-larger and the text worse, so they stay at full size.
+Four pictures are over the 500 KB aimed for (`ligand-2d-pocket.png`,
+`sequence-tab.png`, `timeline.png` and `window-heme-2d.png`): scaling them
+down made the files larger and the text worse, so they stay at full size.
 
 The page Prediction of the Tasks window is in no picture: it shows the
 folders of the engines in the user's home.

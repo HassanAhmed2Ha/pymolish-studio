@@ -37,11 +37,11 @@ Visit the **[project website](https://adrian-jasinski.github.io/pymolish-studio/
 for screenshots, the preset collection and the gallery.
 
 <p align="center">
-  <a href="docs/getting-started.md"><img src="docs/img/window-look.png" width="900" alt="The pymolish-studio window with hemoglobin drawn as an outlined cartoon in pastel colors"></a>
+  <a href="docs/getting-started.md"><img src="docs/img/window-heme-2d.png" width="900" alt="The pymolish-studio window with hemoglobin as a blue cartoon under a mesh, and the panel Ligand 2D at the left showing a heme with the residues around it"></a>
 </p>
 
-<p align="center"><sub>The window a few clicks after downloading a structure (hemoglobin, PDB 4hhb):<br>
-<b>Presets ▸ cartoon ▸ contour cartoon</b>, <b>Palette ▸ Pastel</b>, <b>C ▸ by chain</b>, <b>Background ▸ Night</b>.</sub></p>
+<p align="center"><sub>Hemoglobin (PDB 4hhb) with its four hemes. The <b>2D</b> button of the toolbar opens the panel <b>Ligand 2D</b>:<br>
+the heme of chain A drawn flat, the residues around it as circles, and a line for each contact.</sub></p>
 
 ## What makes it different
 
