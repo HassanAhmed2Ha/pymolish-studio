@@ -294,3 +294,20 @@ def test_tab_font_buttons(monkeypatch, tmp_path, point_size):
     for _ in range(60):
         buttons2.change(1)
     assert max(sizes(targets2)["Chat"]) == TabFontButtons.LARGEST
+
+
+def test_shown_while_a_movie_frame_renders(monkeypatch):
+    """4.106.9: the tab asked the core for its rows when it was shown; in a
+    modal export (mpng modal=1) that raised "APIEnterNotModal". It waits
+    for the poll after the frame."""
+    from pmg_qt.sequence_tab import SequenceTab
+
+    cmd.fab("ACD", "m")
+    tab = SequenceTab(cmd)
+    monkeypatch.setattr(cmd, "get_modal_draw", lambda: 1)
+    tab.show()
+    assert not tab.rows
+    monkeypatch.setattr(cmd, "get_modal_draw", lambda: 0)
+    tab.poll()
+    assert tab.rows
+    tab.close()

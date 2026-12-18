@@ -126,6 +126,37 @@ def test_recolor():
     assert cmd.count_atoms("gly & color %d" % soft) == cmd.count_atoms("gly")
 
 
+def test_menu_colors():
+    """C > palettes > a palette > one of its colors: every atom gets it,
+    whether or not that palette is the active one."""
+    from pymol import menu
+
+    cmd.fragment("ala")
+    rows = {row[1]: row[2] for row in menu.mol_color(cmd, "ala") if row[0] == 1}
+    by_palette = {row[1][4:]: row[2] for row in rows["palettes"][1:]}  # no \RGB
+    assert list(by_palette) == list(palettes.PALETTES)
+    third = by_palette["nord"][3]
+    assert third[1][4:] == "03"
+    assert len(by_palette["nord"]) == 31  # the caption and thirty colors
+    cmd.do(third[2], echo=0)
+    cmd.sync()
+    colors = set()
+    cmd.iterate("ala", "colors.add(color)", space=locals())
+    assert [cmd.get_color_tuple(c) for c in colors] == [
+        pytest.approx(rgb(palettes.PALETTES["nord"][1][2]))
+    ]
+    assert palettes.active == "default"
+    # the same list where a representation is colored
+    by_rep = menu.by_rep_sub(cmd, "cartoon", "cartoon_color", "ala")
+    row = next(row[2] for row in by_rep if row[1] == "palettes")[1][2][2]
+    cmd.do(row[2], echo=0)
+    cmd.sync()
+    index = cmd.get_setting_int("cartoon_color", "ala")
+    assert cmd.get_color_tuple(index) == pytest.approx(
+        rgb(palettes.PALETTES["vivid"][1][1])
+    )
+
+
 def test_chains():
     cmd.fab("AA", "m1", chain="A")
     cmd.fab("GG", "m2", chain="B")

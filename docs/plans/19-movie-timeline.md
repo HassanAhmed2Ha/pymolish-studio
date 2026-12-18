@@ -1,5 +1,29 @@
 # 19 — Movie timeline
 
+> **2026-12-17, 4.107.0: a progress dialog for a movie export** (a
+> request, answer 157; step 19 stays finished). An export from File >
+> Export Movie renders one frame per draw of the window, and until the
+> last frame the core refuses every other call. Measured before, in a
+> 3000 frame ray-traced export: 25 of 78 actions in the window raised
+> "APIEnterNotModal", from 16 places in the code, and nothing on screen
+> showed that an export ran. Built: `show_export` and `hide_export` in
+> `modules/pmg_qt/pymol_qt_gui.py`, called by `update_feedback` while
+> `cmd.get_modal_draw()` holds: a `QProgressDialog`, modal for the
+> program, "Rendering movie frame 37 of 240", a bar, Stop
+> (`cmd.interrupt`). Measured after, real window under WSLg, installed
+> build: 19 of 20 steps; clicks and keys sent to the window behind the
+> dialog changed nothing and raised nothing; Stop ended a 400 frame
+> export at frame 24; a 25 frame ray-traced MP4 (320 x 240) was written
+> and the dialog left by itself; the missed step was a 25 frame export
+> that ended before the first tick (0.5 s). Suite: 1309 passed, 222
+> skipped. `api/object_panel.py` in the window: 18 passed;
+> `test_rename_in_place` failed there, because it expects no window.
+> Left out: the Export button of this panel (`_export` in `timeline.py`
+> calls `movie.produce` with `modal=-1`, so ray-traced frames block the
+> window, without a dialog); an export typed on the command line shows
+> the dialog up to 0.5 s late; timers that call the core during an
+> export were not tried; Windows and macOS were not tried.
+
 **Finished 2026-11-24 in 4.63.0.** The shot list is kept in the session:
 `session_extra` entry "timeline" with the shots, their first frames and the
 length of the movie; the panel takes it back when the loaded movie has that

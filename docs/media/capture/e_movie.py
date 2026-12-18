@@ -34,6 +34,7 @@ def _scenario():
         w.resize(1470, 800)
         w.activateWindow()
         w.raise_()
+        cap.dress()
 
     def open_scenes():
         cap.click(cap.find_button(tb(), tip="Scenes"))
@@ -53,10 +54,10 @@ def _scenario():
 
     def presize():
         # the Timeline makes the window wider: let it, before the recording
-        cap.click(cap.find_button(tb(), tip="Movie"))
+        cap.click(cap.find_button(win(), tip="Movie timeline"))
 
     def presize2():
-        cap.click(cap.find_button(tb(), tip="Movie"))
+        cap.click(cap.find_button(win(), tip="Movie timeline"))
         log("window", win().width(), win().height())
 
     def recall(row, caption):
@@ -69,7 +70,7 @@ def _scenario():
 
     def open_timeline():
         rec.caption = "The Movie button opens the Timeline"
-        cap.click(cap.find_button(tb(), tip="Movie"), rec=rec)
+        cap.click(cap.find_button(win(), tip="Movie timeline"), rec=rec)
 
     def tour_open():
         log(
@@ -153,7 +154,7 @@ def _scenario():
 
     def stop_play():
         log("frame while playing", cmd.get_frame())
-        cap.click(tl().play, rec=rec)
+        cap.click(tl().stop, rec=rec)
         rec.caption = "Export: MP4, GIF or more formats (needs ffmpeg)"
 
     def export_open():

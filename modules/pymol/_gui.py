@@ -4,6 +4,7 @@ PyMOL GUI Data (toolkit independant)
 
 import sys
 import os
+import subprocess
 import webbrowser
 
 # Display > Sequence Mode and the lists of the Sequence tab: setting, name of
@@ -89,7 +90,7 @@ class PyMOLDesktopGUI(object):
 
         def F_scene_menu(action):
             return [
-                ('command', k, lambda k=k, a=action: cmd.scene(k, a))
+                ('command', k, 'scene %s, %s' % (k, action))
                 for k in ['F' + str(i) for i in range(1, 13)]
             ]
 
@@ -153,7 +154,7 @@ class PyMOLDesktopGUI(object):
                 ('command', 'Run Script...',        self.file_run),
                 ('menu', 'Working Directory', [
                     ('command', 'Change...',        self.cd_dialog),
-                    ('command', 'File Browser',     lambda: self.cmd.system(file_browser_cmd)),
+                    ('command', 'File Browser',     lambda: subprocess.Popen(file_browser_cmd, shell=True)),
                 ]),
                 ('separator',),
                 ('command', 'Edit pymolrc',         self.edit_pymolrc),
@@ -683,8 +684,8 @@ class PyMOLDesktopGUI(object):
             ('menu', 'Scene', [
                 ('command', 'Scenes', self.scene_panel_menu_dialog),
                 ('separator',),
-                ('command', 'Next [PgDn]', lambda: cmd.scene('', 'next')),
-                ('command', 'Previous [PgUp]', lambda: cmd.scene('', 'previous')),
+                ('command', 'Next [PgDn]', 'scene auto, next'),
+                ('command', 'Previous [PgUp]', 'scene auto, previous'),
                 ('separator',),
                 ('command', 'Append', 'scene new, store'),
                 ('menu', 'Append...', [
@@ -693,11 +694,11 @@ class PyMOLDesktopGUI(object):
                     ('command', 'Reps', 'scene new, store, view=0, color=0'),
                     ('command', 'Reps + Color', 'scene new, store, view=0'),
                 ]),
-                ('command', 'Insert Before', lambda: cmd.scene('', 'insert_before')),
-                ('command', 'Insert After', lambda: cmd.scene('','insert_after')),
-                ('command', 'Update', lambda: cmd.scene('auto','update')),
+                ('command', 'Insert Before', 'scene new, insert_before'),
+                ('command', 'Insert After', 'scene new, insert_after'),
+                ('command', 'Update', 'scene auto, update'),
                 ('separator',),
-                ('command', 'Delete', lambda: cmd.scene('auto','clear')),
+                ('command', 'Delete', 'scene auto, clear'),
                 ('separator',),
                 ('menu', 'Recall', F_scene_menu('recall')),
                 ('menu', 'Store', F_scene_menu('store')),

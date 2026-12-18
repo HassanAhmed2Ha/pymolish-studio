@@ -282,31 +282,39 @@ def fit_rows(rows, reference=0, method="align", cancel=None, *, _self=cmd):
         raise CmdException("Choose a reference row")
     if cancel and cancel.is_set():
         raise CmdException("Fitting cancelled")
-    objects = [r["source"][0] for r in rows]
-    if len(set(objects)) != len(objects):
-        raise CmdException(
-            "Choose one chain/state per object; a fit moves the whole object"
-        )
+    groups = {}  # a fit moves the whole object: its rows are fitted together
+    for row in rows:
+        groups.setdefault(row["source"][0], []).append(row)
+    if len(groups) < 2:
+        raise CmdException("Structure fitting needs rows of at least two objects")
+    if any(len({r["source"][3] for r in group}) > 1 for group in groups.values()):
+        raise CmdException("Choose one state per object; a fit moves the whole object")
     if _self.count_atoms() > snapshots.ATOMS:
         raise CmdException("This fit exceeds the Undo snapshot limit")
-    resolved = [atom_indices(row, row["residues"], _self=_self) for row in rows]
-    if any(not indices for indices in resolved):
-        raise CmdException("A structure row is no longer mapped; add its chain again")
+    resolved = {name: [] for name in groups}
+    for row in rows:
+        indices = atom_indices(row, row["residues"], _self=_self)
+        if not indices:
+            raise CmdException(
+                "A structure row is no longer mapped; add its chain again"
+            )
+        resolved[row["source"][0]] += indices
     snapshots.keep(_self)
     target = _self.get_unused_name("_sequence_target")
     mobile = _self.get_unused_name("_sequence_mobile")
+    fixed = rows[reference]["source"][0]
     results = []
     try:
-        _self.select_list(target, objects[reference], resolved[reference], mode="index")
-        for i, row in enumerate(rows):
-            if i == reference:
+        _self.select_list(target, fixed, resolved[fixed], mode="index")
+        for name, group in groups.items():
+            if name == fixed:
                 continue
             if cancel and cancel.is_set():
                 break
-            _self.select_list(mobile, objects[i], resolved[i], mode="index")
+            _self.select_list(mobile, name, resolved[name], mode="index")
             try:
                 kwargs = {
-                    "mobile_state": row["source"][3],
+                    "mobile_state": group[0]["source"][3],
                     "target_state": rows[reference]["source"][3],
                 }
                 if method == "cealign":
@@ -315,9 +323,9 @@ def fit_rows(rows, reference=0, method="align", cancel=None, *, _self=cmd):
                 else:
                     result = getattr(_self, method)(mobile, target, **kwargs)
                     rmsd, count = result[:2]
-                results.append({"label": row["label"], "rmsd": rmsd, "atoms": count})
+                results.append({"label": name, "rmsd": rmsd, "atoms": count})
             except CmdException as exc:
-                results.append({"label": row["label"], "error": str(exc)})
+                results.append({"label": name, "error": str(exc)})
     finally:
         _self.delete(target)
         _self.delete(mobile)

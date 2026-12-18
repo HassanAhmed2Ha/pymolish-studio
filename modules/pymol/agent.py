@@ -275,9 +275,7 @@ class Executor:
                     raise CmdException("Tool call ID was reused with different arguments")
                 return result
             output = io.StringIO()
-            pending = self.cmd._get_feedback()
-            if pending:
-                self.log("\n".join(pending))
+            pending = self.cmd._get_feedback()  # not the output of this call
             try:
                 _validate(arguments)
                 with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
@@ -315,6 +313,8 @@ class Executor:
                 encoded = json.dumps(result, default=str)
                 if len(encoded) > 24000:
                     result = {"ok": result["ok"], "truncated": True, "text": encoded[:24000], "hint": "Narrow the query or request fewer rows"}
+            if pending:  # after the output is read: the window prints the log into it
+                self.log("\n".join(pending))
             self.log(json.dumps({"operation": operation, "arguments": arguments, "result": {"image": "shared"} if operation == "look" and result["ok"] else result}, default=str))
             self.results[call_id] = fingerprint, result
             # A conversation is bounded by the caller; keep IDs across retries.

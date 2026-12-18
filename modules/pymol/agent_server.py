@@ -45,8 +45,11 @@ class Handler(BaseHTTPRequestHandler):
         if data:
             self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
+        try:
+            self.end_headers()
+            self.wfile.write(data)
+        except ConnectionError:
+            pass  # the client stopped waiting for a long call; the call ran
 
     def do_GET(self):
         self._send(405)  # no event stream, no session to end

@@ -252,3 +252,34 @@ def test_toolbar_names_the_step(undo):
     cmd.undo()
     bar.show_undo()
     assert forward.toolTip() == "Redo fragment" and not back.isEnabled()
+
+
+def test_a_thread_outlives_the_step_it_started_in(monkeypatch):
+    """4.106.3: the Representations demo starts its thread inside the step
+    of its menu row. The step ended while the thread ran its first command,
+    which then failed with a TypeError and took the animation with it."""
+    import threading
+
+    waiting, ended, errors, ran = threading.Event(), threading.Event(), [], []
+
+    def held(name):  # the thread is held between its two looks at the step
+        if threading.current_thread() is thread:
+            waiting.set()
+            ended.wait(10)
+        return 1  # suspend_undo: the core is not asked from the thread
+
+    def work():
+        try:
+            command()
+        except Exception as error:
+            errors.append(error)
+
+    monkeypatch.setattr(cmd, "get_setting_int", held)
+    command = snapshots._wrap(lambda name="": ran.append(1), False)
+    thread = threading.Thread(target=work)
+    with snapshots.undoable("row"):
+        thread.start()
+        assert waiting.wait(10)
+    ended.set()
+    thread.join(10)
+    assert ran and not errors

@@ -16,6 +16,8 @@ import copy
 from pymol import session_extra, shots
 from pymol.Qt import QtCore, QtGui, QtWidgets
 
+from .icons import menu_icon
+
 Qt = QtCore.Qt
 COLUMNS = ("Shot", "Target", "Seconds", "Start", "Effect")
 KIND, TARGET, SECONDS, START, EFFECT = range(5)
@@ -172,6 +174,8 @@ class Strip(QtWidgets.QWidget):
 
 
 class TimelinePanel(QtWidgets.QDockWidget):
+    _icons = ()  # a palette change can come before the buttons are built
+
     def __init__(self, cmd, parent=None):
         super().__init__("Timeline", parent)
         self.setObjectName("dock_timeline")
@@ -189,11 +193,19 @@ class TimelinePanel(QtWidgets.QDockWidget):
         bar = QtWidgets.QHBoxLayout()
         layout.addLayout(bar)
 
-        def button(text, tip, run=None, menu=False):
+        self._icons = []
+
+        def button(text, tip, run=None, menu=False, icon=False):
             b = QtWidgets.QToolButton()
-            b.setText(text)
+            b.setText(text)  # under an icon: the name a screen reader says
             b.setToolTip(tip)
-            b.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextOnly)
+            b.setToolButtonStyle(
+                Qt.ToolButtonStyle.ToolButtonIconOnly
+                if icon
+                else Qt.ToolButtonStyle.ToolButtonTextOnly
+            )
+            if icon:
+                self._icons.append(b)
             b.setFocusPolicy(Qt.FocusPolicy.TabFocus)
             if menu:
                 b.setMenu(QtWidgets.QMenu(b))
@@ -232,7 +244,18 @@ class TimelinePanel(QtWidgets.QDockWidget):
         bar.addStretch(1)
         self.info = QtWidgets.QLabel()
         bar.addWidget(self.info)
-        self.play = button("Play", "Play or stop (Space)", lambda: cmd.mtoggle())
+        self.first = button(
+            "First", "Go to the first frame", lambda: self.seek(1), icon=True
+        )
+        self.play = button("Play", "Play (Space)", lambda: cmd.mplay(), icon=True)
+        self.stop = button("Stop", "Stop (Space)", lambda: cmd.mstop(), icon=True)
+        self.last = button(
+            "Last",
+            "Go to the last frame",
+            lambda: self.seek(max(1, self.total_frames())),
+            icon=True,
+        )
+        self._set_icons()
         self.export = button("Export", "Render the movie to a file", menu=True)
         menu = self.export.menu()
         self.ray = menu.addAction("Ray traced")
@@ -282,6 +305,16 @@ class TimelinePanel(QtWidgets.QDockWidget):
         # viewport is off while this panel is open
         self.visibilityChanged.connect(lambda on: cmd.set("movie_panel", int(not on)))
         self.refresh()
+
+    def _set_icons(self):
+        color = self.palette().buttonText().color()
+        for b in self._icons:
+            b.setIcon(menu_icon(b.text().lower(), color))
+
+    def changeEvent(self, event):
+        if event.type() == QtCore.QEvent.Type.PaletteChange:
+            self._set_icons()  # they are tinted: follow the theme
+        super().changeEvent(event)
 
     # --- what the strip draws -------------------------------------------
 

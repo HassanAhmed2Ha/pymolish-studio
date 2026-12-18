@@ -292,6 +292,7 @@ class ActionToolbar(QtWidgets.QToolBar):
         colors.setColor(QtGui.QPalette.ColorRole.Highlight, QtGui.QColor(ACCENT))
         view.setPalette(colors)
         self._fill_palettes()
+        self._palette_applied = False  # since the menu was opened
         menu = self.colors.menu()
         _caption(menu, "Palette: colors of objects and chains")
         action = QtWidgets.QWidgetAction(menu)
@@ -304,11 +305,9 @@ class ActionToolbar(QtWidgets.QToolBar):
         )
         self.delete_palette = menu.addAction("Delete palette", self._delete_palette)
         # a click and the arrow keys pick; Enter closes like a click
-        view.currentItemChanged.connect(
-            lambda item: self._set_palette(item.data(Qt.ItemDataRole.UserRole))
-        )
-        view.itemClicked.connect(menu.close)
-        view.itemActivated.connect(menu.close)
+        view.currentItemChanged.connect(self._palette_row)
+        view.itemClicked.connect(self._palette_click)
+        view.itemActivated.connect(self._palette_click)
         menu.aboutToShow.connect(self._show_palette)
         # Before pymolrc runs, so a "palette" line there wins. Not with -k,
         # which means no user configuration.
@@ -535,6 +534,17 @@ class ActionToolbar(QtWidgets.QToolBar):
         theme.set_object_palette(name)
         self.cmd.palette(name, recolor=1, quiet=0)
 
+    def _palette_row(self, item):
+        self._palette_applied = True
+        self._set_palette(item.data(Qt.ItemDataRole.UserRole))
+
+    def _palette_click(self, item):
+        # The row that was the palette already: apply it again, the objects
+        # may have got other colors since.
+        if not self._palette_applied:
+            self._palette_row(item)
+        self.colors.menu().close()
+
     def _edit_palette(self, name=""):
         """New palette, or with a name: change that palette of the user."""
         from .palette_dialog import PaletteDialog
@@ -568,6 +578,7 @@ class ActionToolbar(QtWidgets.QToolBar):
         yours = palettes.active != "default" and palettes.active not in palettes.BUILTIN
         self.edit_palette.setEnabled(yours)
         self.delete_palette.setEnabled(yours)
+        self._palette_applied = False
         with QtCore.QSignalBlocker(self.palettes):  # "palette" can be typed
             self.palettes.setCurrentRow(
                 ["default", *palettes.PALETTES].index(palettes.active)

@@ -143,7 +143,7 @@ SEE ALSO
 
         r = None
         if async_:
-            r = threading.Thread(target=_cmd.system,args=(str(command),1))
+            r = threading.Thread(target=_cmd.system,args=(_self._COb,str(command),1))
             r.start()
         else:
             r = _cmd.system(_self._COb,str(command),0)

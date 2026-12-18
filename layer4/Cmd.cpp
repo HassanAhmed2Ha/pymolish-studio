@@ -4877,7 +4877,7 @@ static PyObject *CmdPNG(PyObject * self, PyObject * args)
         bool withOverlay = true; // TODO: Retrieve from python
         prior = !OrthoDeferImage(G, extent, fileview.c_str(), -1, dpi, format,
             quiet, nullptr, withOverlay);
-        result = bool(filename);
+        result = !fileview.empty();
       } else if(!SceneGetCopyType(G)) {
         ExecutiveDrawNow(G);      /* TODO STATUS */
       }

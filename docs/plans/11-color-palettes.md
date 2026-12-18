@@ -1,5 +1,19 @@
 # 11 — Color palettes
 
+**2026-12-17, 4.108.0 (a request, not a slice of this plan; answer 158):**
+every color list of the menus ends with "palettes": a palette, then one
+of its colors by its place (01, 02, ...). In the C menu of an object or
+selection all atoms get it; under by rep one representation. The color is
+passed as 0xRRGGBB, so the active palette stays and no color is defined.
+Measured: 4 to 6 ms to build the C menu of a molecule with the row (20
+runs, without a screen); in the real window under WSLg, C > palettes >
+nord > 03 painted 1hsg. With it 4.107.1: a click on the active palette of
+the Palette button applies it again. Left out: "PyMOL default" as a
+palette in that row; the swatch of a row has ten steps per channel, as
+all menu swatches; and the fault reported with the request, a C menu
+color without effect after a palette was picked, which did not show here
+(`PLAN.md`, "Waiting for the user").
+
 **2026-11-25, 4.71.0 and 4.72.0 (37c, 37d of [step 37](37-gui-followups.md)):**
 each of the ten named palettes has 30 colors, where "at most 30" and
 "shorter than 30 on purpose" stand below; the colors a palette had keep

@@ -364,8 +364,12 @@ def file_fetch_pdb(parent):
         form._dialog.close()
 
     # async events
-    update_assemblies = AsyncFunc(_get_assemblies, form.input_assembly.addItems)
-    update_chains = AsyncFunc(_get_chains, form.input_chain.addItems)
+    # not the method itself as the slot: Qt warned twice per dialog that it
+    # cannot add "addItems(PyObject)" to a combo box made from the .ui file
+    update_assemblies = AsyncFunc(
+        _get_assemblies, lambda names: form.input_assembly.addItems(names))
+    update_chains = AsyncFunc(
+        _get_chains, lambda names: form.input_chain.addItems(names))
 
     # hook up events
     form.input_code.textChanged.connect(code_changed)
@@ -650,6 +654,7 @@ def file_save_mpeg(parent, _preselect=None):
                     quality=form.input_quality.value(),
                     mode=mode, encoder=encoder,
                     quiet=0, modal=1)
+        parent.update_feedback()  # its progress dialog, before the next click
 
     def set_resolution(height):
         w, h = form.input_width.value(), max(1, form.input_height.value())
