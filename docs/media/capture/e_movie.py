@@ -154,7 +154,7 @@ def _scenario():
 
     def stop_play():
         log("frame while playing", cmd.get_frame())
-        cap.click(tl().play, rec=rec)
+        cap.click(tl().stop, rec=rec)
         rec.caption = "Export: MP4, GIF or more formats (needs ffmpeg)"
 
     def export_open():
